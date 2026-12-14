@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة العقرب السندال | التطبيقات المكتبية لـ الفرقة التانيه</title>
+  <!-- تحميل خط Cairo وخط Inter لدعم النصوص العربية والإنجليزية والاختصارات -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            mono: ['Inter', 'monospace']
+          },
+          colors: {
+            obsidian: {
+              950: '#050507',
+              900: '#09090c',
+              800: '#101016',
+              700: '#181822'
+            },
+            royalGold: {
+              200: '#faeab0',
+              300: '#f5d77f',
+              400: '#e5be52',
+              500: '#d4af37',
+              600: '#b38d21',
+              700: '#856513'
+            }
+          },
+          boxShadow: {
+            gold: '0 10px 30px -10px rgba(212, 175, 55, 0.25)',
+            goldLg: '0 20px 50px -15px rgba(212, 175, 55, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* أنماط مخصصة للسمة الملكية السوداء والذهبية والحركات السلسة */
+    body {
+      background-color: #050507;
+      color: #f4f1ea;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(245, 215, 127, 0.06), transparent 45%),
+        linear-gradient(180deg, #050507 0%, #09090c 55%, #050507 100%);
+    }
+
+    /* خلفية شبكية خفيفة تضفي عمقاً ملكياً */
+    .royal-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+    }
+
+    /* نص متدرج بالذهب الملكي */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #faeab0 0%, #f5d77f 35%, #d4af37 70%, #b38d21 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* حدود ذهبية ملكية متوهجة عند التمرير */
+    .gold-card {
+      background: linear-gradient(165deg, rgba(22, 22, 30, 0.92) 0%, rgba(11, 11, 15, 0.96) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .gold-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 215, 127, 0.65);
+      box-shadow: 0 18px 38px -14px rgba(212, 175, 55, 0.28);
+    }
+
+    /* زر ذهبي ملكي */
+    .btn-royal {
+      background: linear-gradient(135deg, #f5d77f 0%, #d4af37 55%, #b38d21 100%);
+      color: #09090c;
+      box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.45);
+      transition: all 0.22s ease;
+    }
+
+    .btn-royal:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -6px rgba(245, 215, 127, 0.6);
+    }
+
+    .btn-royal:active {
+      transform: scale(0.98);
+    }
+
+    /* حركة جزيئات الغبار الذهبي */
+    @keyframes floatDust {
+      0% {
+        transform: translateY(100vh) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-12vh) translateX(24px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .gold-dust {
+      position: fixed;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #faeab0 0%, #d4af37 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+      animation: floatDust linear infinite;
+    }
+
+    @keyframes fadeInModal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-enter {
+      animation: fadeInModal 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 215, 127, 0.65);
+    }
+  </style>
+</head>
+<body class="royal-grid min-h-screen flex flex-col selection:bg-royalGold-500/30 selection:text-royalGold-200">
+
+  <!-- حاوية الجزيئات الذهبية المتطايرة -->
+  <div id="dustContainer" aria-hidden="true"></div>
+
+  <!-- شريط إشعارات منبثق أنيق بديل لـ alert() -->
+  <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div class="bg-obsidian-800 border border-royalGold-400/60 text-royalGold-200 px-5 py-3 rounded-2xl shadow-goldLg flex items-center gap-3 text-sm font-semibold">
+      <span class="w-2.5 h-2.5 rounded-full bg-royalGold-400 animate-pulse"></span>
+      <span id="toastMessage">تم النسخ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- الهيدر العلوي الرئيسي: اسم المنصة أولاً ثم تعريف أنها منصة لمادة التطبيقات المكتبية لـ الفرقة التانيه -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian-950/90 border-b border-royalGold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <a href="#top" onclick="setActiveSection('summaries'); return false;" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="relative w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-obsidian-900 border border-royalGold-400/60 overflow-hidden shadow-gold group-hover:border-royalGold-300 transition shrink-0">
+          <img
+            src="FB_IMG_16506616645260599.jpg"
+            alt="صورة منصة العقرب السندال"
+            onerror="this.onerror=null; this.src='https://placehold.co/120x120/101016/d4af37?text=العقرب+السندال';"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-black gold-gradient-text tracking-tight">منصة العقرب السندال</span>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-royalGold-500/15 text-royalGold-300 border border-royalGold-500/30">
+              الفرقة التانيه
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-300 font-semibold mt-0.5">
+            منصة لـ التطبيقات المكتبية لـ الفرقة التانيه
+          </p>
+        </div>
+      </a>
+
+      <!-- أزرار تنقل سريعة للأقسام في الهيدر -->
+      <nav aria-label="أقسام المنصة الرئيسية" class="hidden lg:flex items-center gap-2 bg-obsidian-800/90 p-1.5 rounded-2xl border border-royalGold-500/20">
+        <button data-nav="summaries" onclick="setActiveSection('summaries')" class="nav-pill px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+          قسم الملخصات
+        </button>
+        <button data-nav="questions" onclick="setActiveSection('questions')" class="nav-pill px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+          قسم بنك الأسئلة
+        </button>
+        <button data-nav="highlights" onclick="setActiveSection('highlights')" class="nav-pill px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer">
+          قسم أهم الأجزاء
+        </button>
+      </nav>
+
+      <!-- زر انتقال سريع للتواصل -->
+      <a href="#contactFooter" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-royalGold-400/40 text-royalGold-300 hover:bg-royalGold-500/15 transition flex items-center gap-2 shrink-0">
+        <span>تواصل معنا</span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      </a>
+    </div>
+  </header>
+
+  <!-- بانر تعريفي بالمنصة وصورتها الرئيسية -->
+  <section id="top" class="relative pt-8 pb-6 sm:pt-12 sm:pb-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="relative rounded-3xl border border-royalGold-500/30 bg-gradient-to-br from-obsidian-800/95 via-obsidian-900/95 to-obsidian-950 p-6 sm:p-10 shadow-goldLg overflow-hidden">
+      <!-- زخرفة زاوية ذهبية -->
+      <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-royalGold-500/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-royalGold-300/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <!-- صورة المنصة المرفقة -->
+        <div class="flex flex-col items-center lg:items-start shrink-0">
+          <button
+            type="button"
+            onclick="openPlatformImageModal()"
+            title="اضغط لعرض صورة المنصة مكبرة"
+            class="group relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-obsidian-950 border-2 border-royalGold-400/60 hover:border-royalGold-200 overflow-hidden shadow-goldLg transition cursor-pointer focus:outline-none"
+          >
+            <img
+              src="FB_IMG_16506616645260599.jpg"
+              alt="صورة منصة العقرب السندال"
+              onerror="this.onerror=null; this.src='https://placehold.co/240x240/101016/d4af37?text=العقرب+السندال';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+            <span class="absolute bottom-2 inset-x-2 py-1 rounded-xl bg-obsidian-950/85 border border-royalGold-500/30 text-[11px] font-bold text-royalGold-200">
+              تكبير الصورة
+            </span>
+          </button>
+        </div>
+
+        <div class="max-w-3xl space-y-4 flex-1">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-royalGold-500/15 border border-royalGold-400/35 text-royalGold-300 text-xs sm:text-sm font-bold">
+            <span>✦</span>
+            <span>منصة لـ التطبيقات المكتبية لـ الفرقة التانيه</span>
+            <span>•</span>
+            <span>كتاب عادل المهدي</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight text-stone-100">
+            منصة العقرب السندال —
+            <span class="gold-gradient-text">التطبيقات المكتبية لـ الفرقة التانيه</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed max-w-2xl">
+            منصة <strong class="text-royalGold-300">العقرب السندال</strong> مخصصة لطلاب الفرقة الثانية في مادة التطبيقات المكتبية وتضم ملخصات الفصول الأربعة
+            (<span class="text-royalGold-200 font-semibold">Word</span>،
+            <span class="text-royalGold-200 font-semibold">Excel</span>،
+            <span class="text-royalGold-200 font-semibold">PowerPoint</span>، و
+            <span class="text-royalGold-200 font-semibold">Outlook</span>)،
+            مع <strong class="text-royalGold-300">بنك أسئلة تفاعلي (50 صح وخطأ + 50 اختيار من متعدد)</strong> بالحل والتعليل، وقسم <strong class="text-royalGold-300">أهم الأجزاء</strong> لفتح التفاصيل والأمثلة والرسومات المتوقعة عند الضغط.
+          </p>
+        </div>
+
+        <!-- بطاقات إحصائية سريعة -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="rounded-2xl bg-obsidian-950/80 border border-royalGold-500/25 p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black gold-gradient-text">4</div>
+            <div class="text-xs text-stone-400 mt-1 font-semibold">فصول دراسية</div>
+          </div>
+          <div class="rounded-2xl bg-obsidian-950/80 border border-royalGold-500/25 p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black gold-gradient-text">100</div>
+            <div class="text-xs text-stone-400 mt-1 font-semibold">سؤال محلول ومعلل</div>
+          </div>
+          <div class="rounded-2xl bg-obsidian-950/80 border border-royalGold-500/25 p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black gold-gradient-text">∞</div>
+            <div class="text-xs text-stone-400 mt-1 font-semibold">تفاصيل عند النقر</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط تبويبات الأقسام الثلاثة الرئيسية -->
+      <div class="relative z-10 mt-8 pt-6 border-t border-royalGold-500/20">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button
+            id="tabBtn-summaries"
+            onclick="setActiveSection('summaries')"
+            class="main-tab-btn flex items-center justify-between p-4 rounded-2xl border text-right transition cursor-pointer"
+          >
+            <div>
+              <div class="text-xs text-royalGold-400 font-bold mb-0.5">القسم الأول</div>
+              <div class="text-base sm:text-lg font-extrabold">قسم الملخصات</div>
+              <div class="text-xs text-stone-400 mt-0.5">ملخص شامل لكل فصل مع بحث وتصفية</div>
+            </div>
+            <span class="text-xl font-black">01</span>
+          </button>
+
+          <button
+            id="tabBtn-questions"
+            onclick="setActiveSection('questions')"
+            class="main-tab-btn flex items-center justify-between p-4 rounded-2xl border text-right transition cursor-pointer"
+          >
+            <div>
+              <div class="text-xs text-royalGold-400 font-bold mb-0.5">القسم الثاني</div>
+              <div class="text-base sm:text-lg font-extrabold">قسم بنك الأسئلة</div>
+              <div class="text-xs text-stone-400 mt-0.5">50 صح وخطأ + 50 اختيار من متعدد بالتعليل</div>
+            </div>
+            <span class="text-xl font-black">02</span>
+          </button>
+
+          <button
+            id="tabBtn-highlights"
+            onclick="setActiveSection('highlights')"
+            class="main-tab-btn flex items-center justify-between p-4 rounded-2xl border text-right transition cursor-pointer"
+          >
+            <div>
+              <div class="text-xs text-royalGold-400 font-bold mb-0.5">القسم الثالث</div>
+              <div class="text-base sm:text-lg font-extrabold">قسم أهم الأجزاء</div>
+              <div class="text-xs text-stone-400 mt-0.5">اضغط على أي جزء لفتح التفاصيل والأمثلة</div>
+            </div>
+            <span class="text-xl font-black">03</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي للأقسام الثلاثة -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-16 space-y-10">
+
+    <!-- ==================== القسم الأول: قسم الملخصات ==================== -->
+    <section id="section-summaries" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-royalGold-500/20 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royalGold-400">ملخصات الفصول الأربعة</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-stone-100 mt-1">قسم الملخصات</h2>
+        </div>
+
+        <!-- أدوات تصفية وبحث الملخصات -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <input
+            id="summarySearchInput"
+            type="search"
+            oninput="renderSummaries()"
+            placeholder="ابحث في الملخصات (مثال: AutoSum، Slide Master، Ctrl+H)..."
+            class="bg-obsidian-800 border border-royalGold-500/30 focus:border-royalGold-300 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-stone-100 placeholder:text-stone-500 min-w-[240px]"
+          />
+          <select
+            id="summaryChapterFilter"
+            onchange="renderSummaries()"
+            aria-label="تصفية الملخصات حسب الفصل"
+            class="bg-obsidian-800 border border-royalGold-500/30 focus:border-royalGold-300 focus:outline-none rounded-xl px-4 py-2.5 text-sm font-bold text-royalGold-200 cursor-pointer"
+          >
+            <option value="all">جميع الفصول (4 فصول)</option>
+            <option value="word">الفصل الأول: Microsoft Word</option>
+            <option value="excel">الفصل الثاني: Microsoft Excel</option>
+            <option value="powerpoint">الفصل الثالث: Microsoft PowerPoint</option>
+            <option value="outlook">الفصل الرابع: Microsoft Outlook</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- بطاقات الملخصات -->
+      <div id="summariesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ==================== القسم الثاني: قسم بنك الأسئلة ==================== -->
+    <section id="section-questions" class="hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-royalGold-500/20 pb-4">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider text-royalGold-400">50 صح وخطأ + 50 اختيار من متعدد مع الحل والتعليل</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-stone-100 mt-1">قسم بنك الأسئلة</h2>
+        </div>
+
+        <!-- لوحة متابعة الدرجة وإعادة الضبط -->
+        <div class="flex flex-wrap items-center gap-3 bg-obsidian-800/90 border border-royalGold-500/30 rounded-2xl p-3">
+          <div class="px-3 py-1 rounded-xl bg-obsidian-950 border border-royalGold-500/20 text-xs sm:text-sm">
+            <span class="text-stone-400">الإجابات الصحيحة:</span>
+            <strong id="scoreCorrect" class="text-emerald-400 font-black mx-1">0</strong>
+            <span class="text-stone-500">/</span>
+            <span id="scoreAnswered" class="text-royalGold-300 font-bold">0</span>
+            <span class="text-stone-500 text-xs">(من 100)</span>
+          </div>
+          <button
+            onclick="revealAllExplanations()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border border-royalGold-400/40 text-royalGold-200 hover:bg-royalGold-500/15 transition cursor-pointer"
+          >
+            إظهار كل التعليلات
+          </button>
+          <button
+            onclick="resetQuizState()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-royalGold-500/15 hover:bg-royalGold-500/25 text-royalGold-300 border border-royalGold-400/40 transition cursor-pointer"
+          >
+            إعادة تعيين الأسئلة
+          </button>
+        </div>
+      </div>
+
+      <!-- فلاتر نوع السؤال والفصل والبحث -->
+      <div class="gold-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- أزرار نوع السؤال -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setQuestionTypeFilter('all')" data-qtype="all" class="qtype-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              الكل (100 سؤال)
+            </button>
+            <button onclick="setQuestionTypeFilter('tf')" data-qtype="tf" class="qtype-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              صح وخطأ (50 سؤال)
+            </button>
+            <button onclick="setQuestionTypeFilter('mcq')" data-qtype="mcq" class="qtype-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer">
+              اختيار من متعدد (50 سؤال)
+            </button>
+          </div>
+
+          <!-- تصفية حسب الفصل وبحث -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+            <select
+              id="questionChapterFilter"
+              onchange="renderQuestions()"
+              aria-label="تصفية الأسئلة حسب الفصل"
+              class="bg-obsidian-950 border border-royalGold-500/30 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold text-royalGold-200 focus:outline-none focus:border-royalGold-300 cursor-pointer"
+            >
+              <option value="all">كل الفصول</option>
+              <option value="word">الفصل الأول: Word</option>
+              <option value="excel">الفصل الثاني: Excel</option>
+              <option value="powerpoint">الفصل الثالث: PowerPoint</option>
+              <option value="outlook">الفصل الرابع: Outlook</option>
+            </select>
+
+            <input
+              id="questionSearchInput"
+              type="search"
+              oninput="renderQuestions()"
+              placeholder="ابحث عن كلمة أو دالة أو اختصار..."
+              class="bg-obsidian-950 border border-royalGold-500/30 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-royalGold-300"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-stone-400 pt-1 border-t border-royalGold-500/10">
+          <span id="questionCountLabel">عرض الأسئلة...</span>
+          <span>اضغط على إجابتك لتظهر النتيجة والتعليل فوراً</span>
+        </div>
+      </div>
+
+      <!-- قائمة الأسئلة -->
+      <div id="questionsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== القسم الثالث: قسم أهم الأجزاء (تفاعلي عند الضغط) ==================== -->
+    <section id="section-highlights" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3 border-b border-royalGold-500/20 pb-4">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider text-royalGold-400">نقاط التركيز • الاختصارات • الرسومات والأشكال المتوقعة</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-stone-100 mt-1">قسم أهم الأجزاء</h2>
+          <p class="text-sm text-stone-400 mt-1">
+            اضغط على أي بطاقة من الأجزاء التالية ليفتح لك الشرح التفصيلي والأمثلة والرسومات والشكل المتوقع في الامتحان.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setHighlightCategory('all')" data-hcat="all" class="hcat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+            الكل
+          </button>
+          <button onclick="setHighlightCategory('focus')" data-hcat="focus" class="hcat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+            نقاط التركيز والمقارنات
+          </button>
+          <button onclick="setHighlightCategory('shortcuts')" data-hcat="shortcuts" class="hcat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+            الاختصارات ومفاتيح الحركة
+          </button>
+          <button onclick="setHighlightCategory('figures')" data-hcat="figures" class="hcat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+            الرسومات والأمثلة والأشكال
+          </button>
+        </div>
+      </div>
+
+      <!-- شبكة البطاقات التفاعلية التي تدل للتفاصيل عند الضغط -->
+      <div id="highlightsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- نافذة التفاصيل المنبثقة عند الضغط على أي جزء في قسم أهم الأجزاء -->
+  <div
+    id="detailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="modal-enter relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-gradient-to-b from-obsidian-800 to-obsidian-950 border border-royalGold-400/50 p-6 sm:p-8 shadow-goldLg">
+      <div class="flex items-start justify-between gap-4 border-b border-royalGold-500/20 pb-4">
+        <div>
+          <span id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-royalGold-500/15 text-royalGold-300 border border-royalGold-500/30 mb-2"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-stone-100 leading-snug"></h3>
+        </div>
+        <button
+          onclick="closeDetailModal()"
+          aria-label="إغلاق نافذة التفاصيل"
+          class="w-10 h-10 rounded-xl bg-obsidian-900 hover:bg-royalGold-500/20 border border-royalGold-500/30 text-royalGold-300 flex items-center justify-center font-bold text-lg transition cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modalBody" class="mt-5 space-y-5 text-sm sm:text-base text-stone-300 leading-relaxed"></div>
+
+      <div class="mt-7 pt-4 border-t border-royalGold-500/20 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="modalJumpQuestionsBtn"
+          class="btn-royal px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer"
+        >
+          تدرب على أسئلة هذا الفصل في بنك الأسئلة
+        </button>
+        <button
+          onclick="closeDetailModal()"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-royalGold-500/35 text-stone-300 hover:text-royalGold-200 hover:bg-obsidian-800 transition cursor-pointer"
+        >
+          إغلاق التفاصيل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- الفوتر السفلي الأنيق والبسيط مع وسائل التواصل المطلوبة -->
+  <footer id="contactFooter" class="border-t border-royalGold-500/25 bg-obsidian-950/95 pt-10 pb-8 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-royalGold-500/15">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl font-black gold-gradient-text">منصة العقرب السندال</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-royalGold-500/10 text-royalGold-300 border border-royalGold-500/25 font-bold">
+              التطبيقات المكتبية • الفرقة الثانية
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400">
+            منصة تعليمية تفاعلية لطلاب الفرقة الثانية — مبنية على منهج كتاب «تطبيقات مكتبية» (د. عادل المهدي).
+          </p>
+        </div>
+
+        <!-- وسائل التواصل المباشرة والأنيقة -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- واتساب +201117632401 -->
+          <div class="flex items-center gap-1.5 bg-obsidian-800/90 border border-royalGold-500/30 hover:border-royalGold-300/70 rounded-2xl px-3.5 py-2.5 transition">
+            <a
+              href="https://wa.me/201117632401"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 text-xs sm:text-sm font-bold text-stone-100 hover:text-royalGold-300 transition"
+            >
+              <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.45 18.33h-.01a9.9 9.9 0 01-5.05-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 01-1.52-5.29c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.44 9.91-9.89 9.91zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span>واتس: <span dir="ltr" class="font-mono text-royalGold-200">+201117632401</span></span>
+            </a>
+            <button
+              onclick="copyToClipboard('+201117632401', 'تم نسخ رقم الواتساب +201117632401')"
+              title="نسخ الرقم"
+              class="mr-1 px-2 py-1 rounded-lg bg-obsidian-950 hover:bg-royalGold-500/20 text-[11px] text-royalGold-300 font-bold cursor-pointer transition"
+            >
+              نسخ
+            </button>
+          </div>
+
+          <!-- فيسبوك -->
+          <a
+            href="https://www.facebook.com/ABN.1.SAYED?mibextid=ZbWKwL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 bg-obsidian-800/90 border border-royalGold-500/30 hover:border-royalGold-300/70 hover:bg-royalGold-500/10 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-stone-100 hover:text-royalGold-300 transition"
+          >
+            <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.324V1.325C24 .597 23.403 0 22.675 0z"/>
+            </svg>
+            <span>فيسبوك</span>
+          </a>
+
+          <!-- إنستغرام -->
+          <a
+            href="https://www.instagram.com/xx__abn_sayed__xx?knvt=MWo3eWc2dHB3cG11eg=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 bg-obsidian-800/90 border border-royalGold-500/30 hover:border-royalGold-300/70 hover:bg-royalGold-500/10 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-bold text-stone-100 hover:text-royalGold-300 transition"
+          >
+            <svg class="w-4 h-4 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>إنستغرام</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+        <span>© <span id="currentYear">2026</span> منصة العقرب السندال • جميع الحقوق محفوظة</span>
+        <span>منصة لـ التطبيقات المكتبية لـ الفرقة التانيه</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== بيانات المنصة الكاملة (الملخصات، 100 سؤال مع الحل والتعليل، والأجزاء التفاعلية) ==================== -->
+  <script>
+    // بيانات الملخصات الأربعة
+    const SUMMARIES_DATA = [
+      {
+        id: 'word',
+        chapterNumber: 'الفصل الأول',
+        title: 'برنامج معالجة النصوص Microsoft Word',
+        subtitle: 'منسقات النصوص، التنسيق، الجداول، الرأس والتذييل، والطباعة',
+        points: [
+          'يُعرف أيضاً ببرامج منسقات النصوص (Word Processors) وبرامج الكتابة (Writing Programs)، ومن بدائله في ويندوز الدفتر (WordPad) والمفكرة (Notepad) وناشر المكتب (Publisher).',
+          'الاسم الافتراضي للمستند الجديد Document1، وإنشاء مستند جديد بـ Ctrl+N، وحفظه بـ Ctrl+S أو من قائمة File ثم Save / Save As.',
+          'طرق العرض (View): عادي (Draft) لا يُظهر الصور المدرجة، تخطيط طباعة (Print Layout) يظهر المستند كما يخرج في الطباعة، مخطط تفصيلي (Outline)، وتخطيط القراءة. ونطاق التكبير/التصغير في المعاينة من 10% إلى 500%.',
+          'الهوامش (Margins) مساحات فارغة على أطراف الصفحة يمكن إدخال عناصر داخلها كالرأس والتذييل ورقم الصفحة، ويُضبط الاتجاه بين عمودي (Portrait) وأفقي (Landscape).',
+          'التراجع Ctrl+Z (يسترجع عدة خطوات سابقة)، التكرار Ctrl+Y أو F4، فاصل صفحة جديدة Ctrl+Enter، البحث Ctrl+F، والاستبدال Ctrl+H، والنسخ/القص/اللصق Ctrl+C / Ctrl+X / Ctrl+V.',
+          'الجداول والصور: التنقل بـ Tab للعمود التالي وShift+Tab للسابق، وإضافة صف جديد في نهاية الجدول بـ Tab؛ والضغط على Shift أثناء الرسم للحصول على دائرة أو مربع منتظم؛ وتحديد نطاق الطباعة مثل 2,4-6,8.'
+        ],
+        quickTip: 'احفظ قاعدة التحديد السريع: نقرتان لكلمة، 3 نقرات داخل الفقرة لتحديد فقرة، وCtrl+A لتحديد كامل المستند.'
+      },
+      {
+        id: 'excel',
+        chapterNumber: 'الفصل الثاني',
+        title: 'برنامج الجداول الإلكترونية Microsoft Excel',
+        subtitle: 'الدفاتر والأوراق، أنواع البيانات، التسلسل، الصيغ والدوال، والرسوم البيانية',
+        points: [
+          'برامج الجداول الإلكترونية (Spreadsheets) مخصصة لمعالجة البيانات الرقمية والعمليات الحسابية والرسوم البيانية، وأهم مزاياها تحديث نتيجة المعادلة تلقائياً عند تعديل أي رقم.',
+          'الدفتر (Workbook) يتكون افتراضياً من ثلاث أوراق عمل (Sheet1, Sheet2, Sheet3)، وتُدخل الصيغ والدوال التي تبدأ بـ = عبر شريط الصيغة (Formula Bar).',
+          'أنواع البيانات: النصوص (Text) وتشمل الأرقام التي تتخللها مسافات أو رموز مثل "124 2323" و"72-13-"؛ والأرقام (Numbers) والتاريخ والوقت محاذاتها الافتراضية يمين الخلية.',
+          'إدراج الصفوف والأعمدة والخلايا: لإضافة صف نقف على الصف الذي سيأتي بعده، ولإضافة خلية نختار Insert > Cells ونحدد Shift cells left أو Shift cells down؛ ويمكن إخفاء الأوراق وإظهارها عبر Hide / Unhide.',
+          'التسلسل التلقائي (AutoFill): كتابة قيمتين توضحان مقدار القفزة (مثل 50 في A1 و48 في A2 للنزول بمقدار 2 حتى -20) ثم السحب من الركن السفلي للخلية.',
+          'أولويات العمليات: فك الأقواس أولاً، ثم الضرب أو القسمة أيهما أولاً من اليسار لليمين، ثم الجمع أو الطرح أيهما أولاً؛ والتعبيرات المنطقية ناتجها دائماً TRUE أو FALSE فقط؛ ومن الدوال المهمة SUM وAVERAGE وAutoSum (Σ).'
+        ],
+        quickTip: 'أي صيغة أو دالة في إكسل لا تبدأ بعلامة (=) يعاملها البرنامج كنص عادي، وإذا أُدخلت صيغة خاطئة تظهر رسالة Error (In Formula).'
+      },
+      {
+        id: 'powerpoint',
+        chapterNumber: 'الفصل الثالث',
+        title: 'برنامج العروض التقديمية Microsoft PowerPoint',
+        subtitle: 'تخطيط العرض، قواعد التصميم الفعال، الشريحة الرئيسية، الحركات، والارتباط التشعبي',
+        points: [
+          'تبدأ خطة العرض بتحديد الغرض والجمهور وبناء ثلاثة محاور رئيسة: المقدمة، الموضوع (لب العرض)، والخاتمة والتوصيات.',
+          'نسب التذكر المذكورة في الكتاب: نتذكر 20% مما نسمع، 30% مما نرى، و50% مما نسمع ونرى معاً.',
+          'من قواعد العرض الفعال: ألا تزيد النقاط في الشريحة عن 6 نقاط والكلمات في كل نقطة عن 6 كلمات، وتوحيد المظهر والخط والألوان، واختيار خط واضح (44 Bold للعناوين و28–32 Bold للموضوعات مع اختبار الرؤية Floor Test).',
+          'طرق العرض: العرض العادي (Normal View)، العرض المفصل (Outline View)، عارض الشريحة (Slide View)، عارض فارز الشرائح (Slide Sorter View) للترتيب والنسخ والنقل، وعرض الشرائح (Slide Show) بملء الشاشة.',
+          'الشريحة الرئيسية (Slide Master): تُستخدم لتطبيق تعديل عام كإضافة شعار أو تذييل أو ترقيم على جميع شرائح العرض دفعة واحدة.',
+          'الحركات المخصصة (Custom Animation) للكائنات، والمراحل الانتقالية (Slide Transition) بين الشرائح، والارتباط التشعبي (Hyperlink) عبر إعدادات الإجراء للانتقال لشريحة محددة، وطباعة الشرائح المتعددة كنشرات (Handouts).'
+        ],
+        quickTip: 'استخدم Slide Master لتوفير الوقت وتوحيد الهوية البصرية في كامل العرض التقديمي بدلاً من التعديل شريحةً بشريحة.'
+      },
+      {
+        id: 'outlook',
+        chapterNumber: 'الفصل الرابع',
+        title: 'برنامج Microsoft Outlook',
+        subtitle: 'إدارة البريد الإلكتروني، المرفقات والتوقيع، التقويم والاجتماعات، والجهات والمهام',
+        points: [
+          'منظّم معلومات شخصية ضمن حزمة مايكروسوفت أوفيس يجمع البريد الإلكتروني والتقويم ودفتر العناوين ومدون الملاحظات والمهام.',
+          'يتميز عن البريد عبر المتصفح بإمكانية حفظ الرسائل والاطلاع عليها والرد عليها دون اتصال إنترنت لتُرسل تلقائياً عند الاتصال، كما يُستخدم في الشبكات الداخلية للشركات الكبرى.',
+          'إضافة حساب بريد إلكتروني عبر File > Add Account، إما تلقائياً بالاسم والبريد وكلمة المرور أو يدوياً باختيار IMAP أو POP أو MAPI وتحديد خوادم الوارد والصادر.',
+          'إنشاء رسالة جديدة بـ Ctrl+Shift+M، وإرفاق الملفات أو عناصر أوتلوك، واستخدام الإشارة @ لذكر جهة اتصال وإضافتها إلى سطر To، وإدارة التواقيع (Signature) للرد وإعادة التوجيه.',
+          'الفرق الجوهري: الموعد (Appointment) اختصاره Ctrl+Shift+A وهو نشاط في التقويم دون دعوة آخرين أو حجز موارد، بينما الاجتماع (Meeting) اختصاره Ctrl+Shift+Q ويشمل أشخاصاً وقد يشمل موارد.',
+          'اختصارات سريعة إضافية: إنشاء جهة اتصال جديدة (Contact) بالاختصار Ctrl+Shift+C، وإنشاء مهمة جديدة (Task) بالاختصار Ctrl+Shift+K، والطباعة عبر File ثم Print.'
+        ],
+        quickTip: 'احفظ اختصارات أوتلوك الخمسة بوضوح: M للرسالة (Mail)، A للموعد (Appointment)، Q للاجتماع (Meeting)، C لجهة الاتصال (Contact)، K للمهمة (Task).'
+      }
+    ];
+
+    // بنك الأسئلة: 50 سؤال صح وخطأ + 50 سؤال اختيار من متعدد (100 سؤال بالحل والتعليل)
+    const QUESTIONS_DATA = [
+      // --- 50 سؤال صح وخطأ ---
+      { id: 1, type: 'tf', chapter: 'word', question: 'تُعد برامج معالجة الكلمات (Word Processing Applications) من أقل التطبيقات انتشاراً بين مستخدمي الحاسبات الشخصية.', answer: false, explanation: 'خطأ؛ تُعد تطبيقات معالجة الكلمات من أوسع التطبيقات انتشاراً وأكثرها فائدة لمستخدمي الحاسبات الشخصية لكتابة الرسائل والخطابات والكتب والمجلات.' },
+      { id: 2, type: 'tf', chapter: 'word', question: 'يُطلق على برامج معالجة الكلمات أيضاً مسميات مثل برامج منسقات النصوص (Word Processors) وبرامج الكتابة (Writing Programs).', answer: true, explanation: 'صح؛ ذكر الكتاب أن لتطبيقات معالجة الكلمات مسميات متداولة منها برامج منسقات النصوص وبرامج الكتابة.' },
+      { id: 3, type: 'tf', chapter: 'word', question: 'يُعد برنامج المفكرة (Notepad) والدفتر (WordPad) الموجودان في نظام ويندوز من برامج معالجة النصوص.', answer: true, explanation: 'صح؛ أشار الكتاب إلى وجود برامج أخرى لمعالجة الكلمات منها WordPad وNotepad الموجودان بنظام التشغيل ويندوز، وكذلك Publisher.' },
+      { id: 4, type: 'tf', chapter: 'word', question: 'تقتصر إمكانية برنامج وورد على كتابة النصوص باللغة الإنجليزية فقط دون العربية.', answer: false, explanation: 'خطأ؛ من إمكانيات برنامج وورد كتابة النصوص بلغات متعددة منها العربية والأجنبية.' },
+      { id: 5, type: 'tf', chapter: 'word', question: 'يمكن استخدام برنامج وورد في البحث والاستبدال لبعض النصوص داخل المستند بلغات مختلفة.', answer: true, explanation: 'صح؛ نصّ الكتاب صراحةً على إمكانية البحث والاستبدال لبعض النصوص داخل المستند بلغات مختلفة.' },
+      { id: 6, type: 'tf', chapter: 'word', question: 'يُسمى تجميع مجموعة من الخطوات والتعليمات تحت اسم واحد لتنفيذها مباشرةً «ماكرو» (Macro).', answer: true, explanation: 'صح؛ يمكن للمستخدم وضع مجموعة من التعليمات التي تُنفذ عبر خطوات عديدة تحت اسم Macro واستدعاؤها لتنفيذها مباشرةً وتوفير الوقت والجهد.' },
+      { id: 7, type: 'tf', chapter: 'word', question: 'عند فتح مستند جديد في برنامج وورد يكون الاسم الافتراضي للملف هو Book1.', answer: false, explanation: 'خطأ؛ الاسم الافتراضي للملف الجديد في وورد هو Document1، بينما Book1 هو الاسم الافتراضي لدفتر العمل في إكسل.' },
+      { id: 8, type: 'tf', chapter: 'word', question: 'يمكن إنشاء مستند جديد في وورد باستخدام الاختصار Ctrl+N من لوحة المفاتيح.', answer: true, explanation: 'صح؛ من طرق إنشاء مستند جديد في وورد: قائمة File ثم New، أو Ctrl+N، أو شريط الأدوات القياسي.' },
+      { id: 9, type: 'tf', chapter: 'word', question: 'يُستخدم زر الإغلاق السفلي في أعلى يمين النافذة لإغلاق المستند، بينما يُستخدم زر الإغلاق العلوي لإغلاق البرنامج.', answer: true, explanation: 'صح؛ أوضح الكتاب أن إغلاق المستند يتم من زر إغلاق المستند السفلي في أعلى يمين النافذة، وإغلاق البرنامج من زر الإغلاق العلوي.' },
+      { id: 10, type: 'tf', chapter: 'word', question: 'يمكن حفظ مستند جديد في وورد بالضغط على Ctrl+S.', answer: true, explanation: 'صح؛ لحفظ مستند جديد أو حفظ التعديلات على مستند حالي يمكن الضغط على Ctrl+S أو استخدام أيقونة الحفظ أو قائمة ملف.' },
+      { id: 11, type: 'tf', chapter: 'word', question: 'في طريقة العرض «عادي» (Draft) في وورد تظهر الصور المدرجة بوضوح كما ستظهر في الطباعة.', answer: false, explanation: 'خطأ؛ في طريقة العرض «عادي» تظهر المقاطع بوضوح للقراءة والكتابات الأولى، لكن الصور المدرجة لا تظهر.' },
+      { id: 12, type: 'tf', chapter: 'word', question: 'طريقة العرض «تخطيط طباعة» (Print Layout) تعرض الصفحات مع التنسيقات والرسومات والرأس والتذييل والحدود كما ستظهر بعد الطباعة.', answer: true, explanation: 'صح؛ هذا هو الدور الأساسي لطريقة العرض Print Layout بحسب ما ورد في الكتاب.' },
+      { id: 13, type: 'tf', chapter: 'word', question: 'تُعد الهوامش مساحات فارغة على أطراف الصفحة ولا يمكن مطلقاً إدخال أي عناصر بداخلها.', answer: false, explanation: 'خطأ؛ رغم أن الكتابة والصور توضع عادةً بين الهوامش الأربعة، فإنه يمكن وضع بعض المواد ضمن الهامش مثل رأس وتذييل الصفحة ورقم الصفحة.' },
+      { id: 14, type: 'tf', chapter: 'word', question: 'يمكن الانتقال السريع للاتجاه من اليمين إلى اليسار أو العكس في وورد عبر الضغط على Ctrl+Shift من يمين أو يسار لوحة المفاتيح.', answer: true, explanation: 'صح؛ ذكر الكتاب استعمال مفاتيح Ctrl+Shift من يمين أو يسار لوحة المفاتيح للانتقال السريع بين الاتجاهين.' },
+      { id: 15, type: 'tf', chapter: 'word', question: 'يتذكر برنامج وورد خطوة واحدة فقط عند التراجع ولا يمكنه العودة 5 أو 6 خطوات سابقة.', answer: false, explanation: 'خطأ؛ يتذكر وورد الكتابة والتنسيقات بحيث يمكن العودة وإصلاح خطأ حدث قبل 5 أو 6 خطوات.' },
+      { id: 16, type: 'tf', chapter: 'word', question: 'اختصار أمر «التراجع» في وورد هو Ctrl+Z، واختصار أمر «التكرار» هو Ctrl+Y أو المفتاح F4.', answer: true, explanation: 'صح؛ أكّد الكتاب استخدام Ctrl+Z للتراجع وCtrl+Y أو F4 للتكرار.' },
+      { id: 17, type: 'tf', chapter: 'word', question: 'يمكن إدراج صفحة جديدة (فاصل صفحات) قبل انتهاء الصفحة الحالية في وورد بالضغط على Ctrl+Enter.', answer: true, explanation: 'صح؛ ذكر الكتاب الضغط على Ctrl+Enter أو اختيار إدراج > فاصل > فاصل صفحات لإدراج صفحة جديدة.' },
+      { id: 18, type: 'tf', chapter: 'word', question: 'النقر ثلاث مرات بالماوس داخل الفقرة يحدد كلمة واحدة فقط.', answer: false, explanation: 'خطأ؛ النقر ثلاث مرات بالماوس داخل الفقرة يحدد «فقرة»، أما النقر مرتين فيحدد «كلمة».' },
+      { id: 19, type: 'tf', chapter: 'word', question: 'يُستخدم المفتاح Home للانتقال إلى بداية السطر، والمفتاح End للانتقال إلى نهاية السطر.', answer: true, explanation: 'صح؛ يوضح جدول التنقل داخل المستند أن Home لبداية السطر وEnd لنهاية السطر.' },
+      { id: 20, type: 'tf', chapter: 'word', question: 'تختلف عملية «القص/اللصق» عن «النسخ/اللصق» في أن النص الأصلي يُحذف من مكانه الأصلي ويُلصق في المكان الجديد.', answer: true, explanation: 'صح؛ بيّن الكتاب أن القص/اللصق يحذف النص الأصلي من مكانه وينقله إلى المكان الجديد.' },
+      { id: 21, type: 'tf', chapter: 'word', question: 'اختصار أمر «استبدال» (Replace) في وورد هو Ctrl+H.', answer: true, explanation: 'صح؛ نُفذت خطوة الاستبدال في الكتاب عبر اختيار استبدال من قائمة تحرير أو الضغط على Ctrl+H.' },
+      { id: 22, type: 'tf', chapter: 'word', question: 'تأثير «مرتفع» في تنسيق الخط يرفع النص المختار إلى أعلى خط الكتابة ويصغّر حجمه إذا كان الخط الأصغر متاحاً.', answer: true, explanation: 'صح؛ هذا هو التعريف المذكور لتأثير «مرتفع» ضمن تأثيرات الخط في وورد.' },
+      { id: 23, type: 'tf', chapter: 'word', question: 'لإنهاء قائمة ذات تعداد نقطي أو رقمي في وورد يمكن الضغط على Enter مرتين أو الضغط على أيقونة التعداد لإطفائه.', answer: true, explanation: 'صح؛ ذكر الكتاب الضغط على Enter مرتين أو النقر على أيقونة التعداد لإنهاء القائمة.' },
+      { id: 24, type: 'tf', chapter: 'word', question: 'إذا أردت عدم ظهور رقم الصفحة على الصفحة الأولى في وورد، يمكنك عدم تفعيل خيار إظهار الرقم على الصفحة الأولى.', answer: true, explanation: 'صح؛ أوضح الكتاب أنه إذا لم يكن مطلوباً رقم على الصفحة الأولى فلا نختار إظهار رقم في الصفحة الأولى.' },
+      { id: 25, type: 'tf', chapter: 'word', question: 'داخل جدول في برنامج وورد، ينتقل الضغط على مفتاح Tab بالمؤشر إلى العمود المجاور في نفس السطر، ويمكن به إضافة صف جديد في نهاية الجدول.', answer: true, explanation: 'صح؛ يوضح جدول حركة المؤشر أن Tab يحرك إلى العمود المجاور في نفس السطر، كما يمكن به إدراج صفوف جديدة في آخر الجدول.' },
+      { id: 26, type: 'tf', chapter: 'word', question: 'لتغيير حجم صورة مع المحافظة على نسب الطول والعرض في وورد، يُفضل استخدام المربعات الموجودة في الزوايا.', answer: true, explanation: 'صح؛ نصّ الكتاب على استعمال المربع الموجود في إحدى الزوايا لتغيير حجم الصورة مع المحافظة على نسب الطول والعرض.' },
+      { id: 27, type: 'tf', chapter: 'word', question: 'لرسم دائرة منتظمة من الشكل البيضوي أو مربع من المستطيل في وورد، يُضغط على مفتاح Shift أثناء الرسم.', answer: true, explanation: 'صح؛ ذكر الكتاب الضغط على زر Shift أثناء الرسم للحصول على دائرة من الشكل البيضوي أو مربع من المستطيل.' },
+      { id: 28, type: 'tf', chapter: 'word', question: 'في معاينة قبل الطباعة ببرنامج وورد، يتيح زر التكبير تكبير أو تصغير الصفحة المعروضة من 10% إلى 500%.', answer: true, explanation: 'صح؛ حدد الكتاب نطاق التكبير/التصغير في معاينة قبل الطباعة من 10 إلى 500%.' },
+      { id: 29, type: 'tf', chapter: 'excel', question: 'تُعد برامج الجداول الإلكترونية (Spreadsheets) مخصصة لمعالجة البيانات الرقمية وإجراء العمليات الحسابية والرسوم البيانية.', answer: true, explanation: 'صح؛ عرّف الكتاب الجداول الإلكترونية بأنها برامج حسابية خاصة لمعالجة الأرقام والعمليات الحسابية مع إمكانية عرض رسوم بيانية وتقارير.' },
+      { id: 30, type: 'tf', chapter: 'excel', question: 'من مزايا الجداول الإلكترونية أن تعديل رقم ما لا يؤثر على نتيجة المعادلة التي تستخدمه إلا بإعادة حسابها يدوياً.', answer: false, explanation: 'خطأ؛ من أهم مزايا الجداول الإلكترونية أنه عند تعديل رقم ما تتغير نتيجة المعادلة التي تستخدمه تلقائياً.' },
+      { id: 31, type: 'tf', chapter: 'excel', question: 'يتكون دفتر العمل (Workbook) في إكسل افتراضياً من ثلاث أوراق عمل (Worksheet).', answer: true, explanation: 'صح؛ ذكر الكتاب أن كل دفتر يتكون من ثلاث أوراق عمل.' },
+      { id: 32, type: 'tf', chapter: 'excel', question: 'تُعد القيمة "124 2323" (أرقام بينها مسافات) أو "72-13-" في إكسل بيانات نصية (Text) وليست أرقاماً.', answer: true, explanation: 'صح؛ صنّف الكتاب هذه الأمثلة ضمن النصوص لأنها تتضمن مسافات أو علامات خاصة.' },
+      { id: 33, type: 'tf', chapter: 'excel', question: 'المحاذاة الافتراضية للأرقام وللتاريخ والوقت في خلية إكسل هي يمين الخلية.', answer: true, explanation: 'صح؛ أوضح الكتاب أن الأرقام والتاريخ/الوقت محاذاتها الافتراضية يمين الخلية.' },
+      { id: 34, type: 'tf', chapter: 'excel', question: 'لإضافة صف جديد بين الصف الثاني والثالث في جدول إكسل، نقف على الصف الثالث ثم نختار Insert ثم Rows.', answer: true, explanation: 'صح؛ في مثال الكتاب لإضافة صف بين الثاني والثالث نقف على الصف الثالث ثم من قائمة Insert نختار Rows.' },
+      { id: 35, type: 'tf', chapter: 'excel', question: 'لإضافة خلية على يسار الخلية B2 في إكسل، نختار من مربع حوار Insert خيار Shift cells down.', answer: false, explanation: 'خطأ؛ لإضافة خلية على يسار B2 نختار Shift cells left، بينما Shift cells down يزيح الخلايا لأسفل لإضافة خلية أعلى B2.' },
+      { id: 36, type: 'tf', chapter: 'excel', question: 'يمكن إخفاء ورقة عمل في إكسل من قائمة Format ثم Sheet ثم Hide، واسترجاعها عبر Unhide.', answer: true, explanation: 'صح؛ يوضح شرح الكتاب وشكل رقم (1-3) إخفاء Sheet2 عبر Format > Sheet > Hide واسترجاعها بـ Unhide.' },
+      { id: 37, type: 'tf', chapter: 'excel', question: 'لعمل ضبط تلقائي (AutoFit) لعرض العمود بحيث يظهر كامل محتوى الخلية، يمكن الوقوف بالماوس بين رأسي العمودين والنقر المزدوج (Double click).', answer: true, explanation: 'صح؛ ذكر الكتاب الوقوف بالماوس بين العمود A والعمود B حتى يظهر مؤشر الضبط والنقر المزدوج (Double click).' },
+      { id: 38, type: 'tf', chapter: 'excel', question: 'في صيغة إكسل الحسابية، تُنفذ عمليات الجمع والطرح قبل عمليات الضرب والقسمة عند غياب الأقواس.', answer: false, explanation: 'خطأ؛ وفق أولوية تنفيذ العمليات في الكتاب، يُنفذ الضرب أو القسمة أيهما أولاً ثم الجمع أو الطرح أيهما أولاً، بينما تفك الأقواس أولاً.' },
+      { id: 39, type: 'tf', chapter: 'excel', question: 'ناتج التعبير المنطقي في إكسل يمكن أن يأخذ أكثر من قيمتين مثل صائب وخاطئ ومحتمل.', answer: false, explanation: 'خطأ؛ نصّ الكتاب على أن ناتج التعبير المنطقي يأخذ إحدى قيمتين فقط (TRUE أو FALSE) وليس له قيمة ثالثة.' },
+      { id: 40, type: 'tf', chapter: 'excel', question: 'إذا كانت الخلية A1 تحتوي على 90 والخلية B1 تحتوي على 8، فإن الصيغة =A1>B1 تعطي الناتج TRUE.', answer: true, explanation: 'صح؛ لأن 90 أكبر من 8، فالمقارنة صحيحة وتعطي TRUE.' },
+      { id: 41, type: 'tf', chapter: 'excel', question: 'الرسم البياني في إكسل مستقل تماماً عن بيانات الجدول ولا يتغير إذا تم تعديل بيانات الجدول.', answer: false, explanation: 'خطأ؛ ذكر الكتاب أن الرسم البياني مرتبط بالبيانات في ورقة العمل فعند التعديل في بيانات الجدول يتم التغيير تلقائياً في الرسم البياني.' },
+      { id: 42, type: 'tf', chapter: 'powerpoint', question: 'وفقاً للكتاب، نتذكر 50% مما نسمع ونرى معاً، مقارنةً بـ 20% مما نسمع و30% مما نرى.', answer: true, explanation: 'صح؛ أورد الكتاب هذه النسب تحديداً ضمن وضع الخطوط الرئيسية للعرض.' },
+      { id: 43, type: 'tf', chapter: 'powerpoint', question: 'من قواعد العرض الجيد في باوربوينت تقييد عدد النقاط في الشريحة بحيث لا تزيد عن 6 نقاط والكلمات في كل نقطة عن 6 كلمات.', answer: true, explanation: 'صح؛ وردت هذه القاعدة ضمن قواعد عمل عرض متميز وسليم في الفصل الثالث.' },
+      { id: 44, type: 'tf', chapter: 'powerpoint', question: 'في برنامج باوربوينت، عند تشغيل «العرض العادي» (Normal View) يظهر جزء الشريحة وجزء الملاحظات وجزء المخطط التفصيلي/الشرائح وتكون الشريحة هي الجزء الأكبر.', answer: true, explanation: 'صح؛ عرّف الكتاب Normal View بأنه يظهر تلقائياً ويعرض المناطق الثلاث وتحتل الشريحة الجزء الأكبر.' },
+      { id: 45, type: 'tf', chapter: 'powerpoint', question: 'تُعد «الشريحة الرئيسية» (Slide Master) مفيدة لتطبيق تعديل عام مثل إضافة شعار أو تذييل أو رقم صفحة على جميع الشرائح دفعة واحدة.', answer: true, explanation: 'صح؛ أوضح الكتاب أهمية الشريحة الرئيسية في تطبيق التغيير على كل الشرائح في العرض دون تكراره في كل شريحة.' },
+      { id: 46, type: 'tf', chapter: 'powerpoint', question: 'في باوربوينت، لا يمكن إضافة صور من ملف خارجي أو قصاصات فنية ClipArt إلا على الشريحة الرئيسية فقط.', answer: false, explanation: 'خطأ؛ يمكن إدراج الصور من ClipArt أو من ملف على الشريحة الرئيسية وعلى الشرائح الفردية أيضاً.' },
+      { id: 47, type: 'tf', chapter: 'powerpoint', question: 'يمكن استخدام «الارتباط التشعبي» (Hyperlink) في باوربوينت للانتقال تلقائياً إلى شريحة محددة بناءً على اختيار المستخدم (مثل إجابة صحيحة أو خاطئة).', answer: true, explanation: 'صح؛ شرح الكتاب في بند الارتباط التشعبي كيفية الانتقال تلقائياً إلى شريحة «إجابتك صحيحة» أو «الإجابة خاطئة» عبر إعدادات الإجراء.' },
+      { id: 48, type: 'tf', chapter: 'powerpoint', question: 'لطباعة أكثر من شريحة في الورقة الواحدة في باوربوينت، نختار من مادة الطباعة «نشرات» (Handouts) ثم نحدد عدد الشرائح في الصفحة الواحدة.', answer: true, explanation: 'صح؛ ذكر الكتاب ذلك صراحةً في بند طباعة عرض الشرائح.' },
+      { id: 49, type: 'tf', chapter: 'outlook', question: 'من مميزات برنامج Microsoft Outlook مقارنةً بالبريد عبر المتصفح إمكانية حفظ الرسائل والرد عليها دون اتصال إنترنت لتُرسل تلقائياً عند الاتصال.', answer: true, explanation: 'صح؛ ذكر الكتاب هذه الميزة ضمن الفروق بين آوتلوك والبريد عبر المتصفح في مقدمة الفصل الرابع.' },
+      { id: 50, type: 'tf', chapter: 'outlook', question: 'في برنامج Microsoft Outlook، يُعد «الموعد» (Appointment) نشاطاً مجدولاً في التقويم لا يشمل دعوة أشخاص آخرين أو حجز موارد، بينما يشمل «الاجتماع» (Meeting) أشخاصاً وقد يتضمن موارد.', answer: true, explanation: 'صح؛ فرّق الكتاب بين الموعد والاجتماع بهذا المعنى الدقيق في الفصل الرابع.' },
+
+      // --- 50 سؤال اختيار من متعدد ---
+      { id: 51, type: 'mcq', chapter: 'word', question: 'أي مما يلي يُعد من المسميات المتداولة لتطبيقات معالجة الكلمات في الكتاب؟', options: ['برامج قواعد البيانات', 'برامج منسقات النصوص وبرامج الكتابة', 'برامج العروض الرسومية فقط', 'برامج إدارة المشاريع'], answer: 1, explanation: 'ذكر الكتاب مسميات «برامج منسقات النصوص (Word Processors)» و«برامج الكتابة (Writing Programs)».' },
+      { id: 52, type: 'mcq', chapter: 'word', question: 'أي من البرامج التالية ذُكر في الكتاب ضمن برامج أخرى تُستخدم في معالجة الكلمات؟', options: ['WordPad وNotepad وPublisher', 'Photoshop وAutoCAD', 'Access وOneNote', 'Visio وProject'], answer: 0, explanation: 'أشار الكتاب إلى برامج أخرى تستخدم في معالجة الكلمات منها WordPad وNotepad وPublisher.' },
+      { id: 53, type: 'mcq', chapter: 'word', question: 'ما الاسم الافتراضي للملف عند فتح مستند جديد في برنامج Microsoft Word؟', options: ['Sheet1', 'Presentation1', 'Document1', 'Book1'], answer: 2, explanation: 'الاسم الافتراضي لمستند وورد الجديد هو Document1.' },
+      { id: 54, type: 'mcq', chapter: 'word', question: 'ما اختصار لوحة المفاتيح لإنشاء مستند جديد في برنامج وورد؟', options: ['Ctrl+S', 'Ctrl+N', 'Ctrl+H', 'Ctrl+Z'], answer: 1, explanation: 'يُستخدم Ctrl+N لإنشاء مستند جديد.' },
+      { id: 55, type: 'mcq', chapter: 'word', question: 'ما اختصار لوحة المفاتيح لحفظ المستند في وورد؟', options: ['Ctrl+S', 'Ctrl+X', 'Ctrl+C', 'Ctrl+A'], answer: 0, explanation: 'يُستخدم Ctrl+S لحفظ المستند الجديد أو حفظ التعديلات.' },
+      { id: 56, type: 'mcq', chapter: 'word', question: 'أي طريقة عرض في وورد تعرض الصفحات مع التنسيقات والرسومات والرأس والتذييل والحدود كما ستظهر بعد الطباعة؟', options: ['عادي (Draft)', 'تخطيط طباعة (Print Layout)', 'مخطط تفصيلي (Outline)', 'تخطيط ويب (Web Layout)'], answer: 1, explanation: 'طريقة العرض Print Layout تُظهر المستند كما سيبدو بعد الطباعة.' },
+      { id: 57, type: 'mcq', chapter: 'word', question: 'في أي طريقة عرض في وورد تظهر المقاطع بوضوح لكن الصور المدرجة لا تظهر؟', options: ['عادي (Draft)', 'تخطيط طباعة (Print Layout)', 'تخطيط القراءة (Full Screen Reading)', 'تخطيط ويب (Web Layout)'], answer: 0, explanation: 'في طريقة العرض «عادي» تظهر المقاطع بوضوح للقراءة والكتابات الأولى بينما لا تظهر الصور المدرجة.' },
+      { id: 58, type: 'mcq', chapter: 'word', question: 'أي من العناصر التالية يمكن إدراجه ضمن هامش الصفحة في وورد؟', options: ['رأس وتذييل الصفحة ورقم الصفحة', 'شريط الصيغة', 'أوراق العمل', 'جزء المهام'], answer: 0, explanation: 'ذكر الكتاب أنه يمكن كتابة بعض المواد ضمن الهامش مثل رأس وتذييل الصفحة ورقم الصفحة.' },
+      { id: 59, type: 'mcq', chapter: 'word', question: 'لقلب الصفحة من الوضع العمودي (Portrait) إلى الوضع الأفقي (Landscape) في وورد نختار من Page Layout:', options: ['Margins', 'Orientation', 'Size', 'Columns'], answer: 1, explanation: 'يوضح الشكل في الكتاب اختيار Landscape من Orientation ضمن تبويب Page Layout.' },
+      { id: 60, type: 'mcq', chapter: 'word', question: 'ما اختصار لوحة المفاتيح لإدراج صفحة جديدة (فاصل صفحات) في وورد؟', options: ['Ctrl+Enter', 'Ctrl+Shift', 'Alt+Home', 'Shift+Tab'], answer: 0, explanation: 'يُستخدم Ctrl+Enter لإدراج صفحة جديدة قبل انتهاء الصفحة الحالية.' },
+      { id: 61, type: 'mcq', chapter: 'word', question: 'ما طريقة تحديد «فقرة» كاملة في وورد بحسب جدول التحديد في الكتاب؟', options: ['نقرة واحدة بالماوس', 'النقر مرتين بالماوس على الكلمة', 'النقر ثلاث مرات بالماوس داخل الفقرة', 'الضغط على End'], answer: 2, explanation: 'يحدد النقر ثلاث مرات بالماوس داخل الفقرة «فقرة».' },
+      { id: 62, type: 'mcq', chapter: 'word', question: 'ما المفتاح الذي ينقل المؤشر إلى بداية السطر في وورد؟', options: ['End', 'Home', 'Page Down', 'F4'], answer: 1, explanation: 'ينقل Home إلى بداية السطر وEnd إلى نهاية السطر.' },
+      { id: 63, type: 'mcq', chapter: 'word', question: 'ما اختصار لوحة المفاتيح لفتح نافذة البحث (Find) في وورد؟', options: ['Ctrl+F', 'Ctrl+H', 'Ctrl+Y', 'Ctrl+C'], answer: 0, explanation: 'اختصار البحث هو Ctrl+F والاستبدال Ctrl+H.' },
+      { id: 64, type: 'mcq', chapter: 'word', question: 'ما اختصار أمر «التكرار» (Repeat) في وورد؟', options: ['Ctrl+Z', 'Ctrl+Y أو F4', 'Ctrl+V', 'Ctrl+X'], answer: 1, explanation: 'ذكر الكتاب الوصول لأداة التكرار عبر قائمة عرض أو F4 أو Ctrl+Y.' },
+      { id: 65, type: 'mcq', chapter: 'word', question: 'في مثال الطباعة في الكتاب، لطباعة الصفحات 2، 4، 5، 6، 8 نكتب في نطاق الصفحات:', options: ['2-8', '2,4-6,8', '2/4/6/8', '2:8'], answer: 1, explanation: 'يُفصل بين الصفحات المتفرقة بفاصلة ويُرمز للمدى المتصل بشرطة (-)، فيُكتب 2,4-6,8.' },
+      { id: 66, type: 'mcq', chapter: 'excel', question: 'أي من التالي يُعد من مزايا الجداول الإلكترونية (Spreadsheets) في الكتاب؟', options: ['منع التعديل بعد الحفظ', 'تغيير نتيجة المعادلة تلقائياً عند تعديل رقم تستخدمه', 'عدم إمكانية رسم الرسوم البيانية', 'العمل كمحرر عروض تقديمية فقط'], answer: 1, explanation: 'من مزايا الجداول الإلكترونية أن تعديل رقم يغيّر نتيجة المعادلة التي تستخدمه تلقائياً.' },
+      { id: 67, type: 'mcq', chapter: 'excel', question: 'ما المقصود بالدفتر (Workbook) في إكسل؟', options: ['عمود واحد في الورقة', 'مكان إدخال البيانات لحفظها في ملفات ويتكون افتراضياً من ثلاث أوراق عمل', 'شريط الصيغة فقط', 'أداة الطباعة'], answer: 1, explanation: 'عرّف الكتاب Workbook بأنه مكان إدخال البيانات لحفظها في ملفات ويتكون من ثلاث أوراق عمل.' },
+      { id: 68, type: 'mcq', chapter: 'excel', question: 'أين يظهر عنوان الخلية المختارة وتُدخل العمليات الحسابية التي تبدأ بـ (=)؟', options: ['شريط التمرير', 'شريط الصيغة (Formula Bar)', 'شريط الحالة', 'قائمة الإغلاق'], answer: 1, explanation: 'ذكر الكتاب أن عنوان الخلية يظهر في شريط الصيغة وعن طريقه تُدخل العملية الحسابية التي تبدأ بـ (=).' },
+      { id: 69, type: 'mcq', chapter: 'excel', question: 'أي من البيانات التالية تُعد «نصاً» (Text) في إكسل وفقاً للكتاب؟', options: ['21', '2323', '"124 2323" (أرقام بينها مسافات)', '50'], answer: 2, explanation: 'اعتبر الكتاب الأرقام التي تتخللها مسافات مثل "124 2323" نصوصاً وليست أرقاماً.' },
+      { id: 70, type: 'mcq', chapter: 'excel', question: 'كيف تُخزن الساعة 3:00 PM في إكسل عند استخدام نظام 24 ساعة؟', options: ['03:00', '15:00', '12:00', '09:00'], answer: 1, explanation: 'ذكر الكتاب أنه في نظام 24 ساعة تُخزن الساعة 3 مساءً بالصورة 15:00.' },
+      { id: 71, type: 'mcq', chapter: 'excel', question: 'لإضافة صف جديد في جدول إكسل، نقف:', options: ['بعد الصف المراد إضافة الصف قبله (أي على الصف الذي يلي موضع الإضافة)', 'في شريط الصيغة', 'على آخر خلية في الدفتر فقط', 'في قائمة File'], answer: 0, explanation: 'أوضح الكتاب أننا إذا أردنا إضافة صف نقف بعد الصف المراد إضافة الصف قبله (مثل الوقوف على الصف الثالث لإضافة صف بين الثاني والثالث).' },
+      { id: 72, type: 'mcq', chapter: 'excel', question: 'لتغيير اسم ورقة عمل في إكسل عبر قائمة الزر الأيمن للماوس نختار:', options: ['Hide', 'Rename', 'Tab Color', 'View Code'], answer: 1, explanation: 'يوضح الشكل في الكتاب النقر بالزر الأيمن على الورقة واختيار Rename.' },
+      { id: 73, type: 'mcq', chapter: 'excel', question: 'لإظهار عمود مخفي بين العمودين E وG في إكسل عبر القائمة المختصرة، نحدد:', options: ['العمود E فقط', 'العمودين E وG ثم نختار Unhide', 'الصف الأول فقط', 'قائمة Insert'], answer: 1, explanation: 'ذكر الكتاب تحديد العمود الذي قبل وبعد العمود المخفي (E, G) ثم النقر بالزر الأيمن واختيار Unhide.' },
+      { id: 74, type: 'mcq', chapter: 'excel', question: 'لدمج الخلايا وتوسيطها من مربع حوار Format Cells في إكسل نضغط على تبويب Alignment ثم نفعّل:', options: ['Wrap text', 'Merge cells', 'Shrink to fit', 'Protection'], answer: 1, explanation: 'يوضح الشكل في الكتاب الضغط على Merge cells ضمن Alignment لدمج الخلايا وتوسيطها.' },
+      { id: 75, type: 'mcq', chapter: 'excel', question: 'لعمل حدود (Border) ولون خلفية (Patterns) لخلية في إكسل نفتح مربع الحوار:', options: ['Format Cells', 'Page Setup', 'Chart Wizard', 'Print'], answer: 0, explanation: 'يضم مربع Format Cells تبويبات منها Alignment وFont وBorder وPatterns.' },
+      { id: 76, type: 'mcq', chapter: 'excel', question: 'في مثال التسلسل في الكتاب، نكتب 50 في A1 و48 في A2 ثم نسحب لأسفل من النقطة المربعة لتكوين سلسلة:', options: ['تصاعدية بفارق 1', 'تنازلية بفارق 2 حتى -20', 'ثابتة بقيمة 50', 'شهرية'], answer: 1, explanation: 'شرح الكتاب هذا المثال كسلسلة رقمية تنازلية تبدأ من 50 وتقفز بفترة 2 حتى -20.' },
+      { id: 77, type: 'mcq', chapter: 'excel', question: 'عند إدخال صيغة في إكسل بطريقة خاطئة تظهر رسالة:', options: ['Error (In Formula)', 'TRUE', 'Rename', 'AutoFit'], answer: 0, explanation: 'ذكر الكتاب ظهور الرسالة Error (In Formula) عند إدخال الصيغة بطريقة خاطئة.' },
+      { id: 78, type: 'mcq', chapter: 'excel', question: 'في الصيغة 3 × (5 + 2) = في إكسل، تتم أولاً عملية:', options: ['الضرب ثم الجمع', 'الجمع داخل القوسين (5+2 = 7) ثم الضرب في 3 ليكون الناتج 21', 'القسمة', 'الطرح'], answer: 1, explanation: 'تُفك الأقواس أولاً فيُجمع 5+2 ثم يُضرب الناتج في 3 ليكون 21.' },
+      { id: 79, type: 'mcq', chapter: 'excel', question: 'إذا كانت A1 = 90 وB1 = 8 وC1 = 3، فما ناتج الصيغة =A1>B1؟', options: ['FALSE', 'TRUE', '90', '8'], answer: 1, explanation: 'لأن 90 أكبر من 8، والنتيجة المنطقية هي TRUE.' },
+      { id: 80, type: 'mcq', chapter: 'excel', question: 'أي من الدوال التالية ذُكرت صراحةً في الكتاب لجمع نطاق من الخلايا أو حساب المتوسط؟', options: ['SUM وAVERAGE', 'VLOOKUP وHLOOKUP', 'PMT وNPV', 'LEN وTRIM'], answer: 0, explanation: 'تناول الكتاب دالة SUM للجمع ودالة AVERAGE للمتوسط الحسابي ضمن الدوال المعروضة.' },
+      { id: 81, type: 'mcq', chapter: 'excel', question: 'ما رمز الجمع التلقائي (AutoSum) في شريط الأدوات في إكسل؟', options: ['fx', 'Σ', '=', '%'], answer: 1, explanation: 'يظهر رمز الجمع التلقائي Σ في أمثلة الجمع التلقائي في الكتاب.' },
+      { id: 82, type: 'mcq', chapter: 'excel', question: 'في معالج الرسوم البيانية (Chart Wizard) في إكسل، أي خطوة تُستخدم لإدخال عنوان الرسم البياني (Chart title) وعنوان المحور الأفقي (X) والرأسي (Y)؟', options: ['Chart Options (الخطوة 3 من 4)', 'Chart Type (الخطوة 1 من 4)', 'Chart Location (الخطوة 4 من 4)', 'Print'], answer: 0, explanation: 'يوضح الشكل Chart Wizard - Step 3 of 4 - Chart Options حقول Chart title وCategory (X) axis وValue (Y) axis.' },
+      { id: 83, type: 'mcq', chapter: 'excel', question: 'في خطوة Chart Location (الخطوة 4 من 4) في إكسل، يمكن وضع الرسم البياني في ورقة مستقلة عبر اختيار:', options: ['As new sheet', 'As object in', 'Print Preview', 'Format Cells'], answer: 0, explanation: 'يبيّن الشكل في الكتاب أن As new sheet يجعل الرسم البياني في صفحة مستقلة عن الجدول، بينما As object in يجعله في ورقة العمل.' },
+      { id: 84, type: 'mcq', chapter: 'powerpoint', question: 'أي من المحاور التالية لا ينتمي إلى المحاور الثلاثة الرئيسة لخطة العرض في باوربوينت؟', options: ['المقدمة', 'الموضوع (لب العرض)', 'الخاتمة والتوصيات', 'إعدادات قاعدة البيانات'], answer: 3, explanation: 'حدد الكتاب المحاور الرئيسة للخطة في: المقدمة، الموضوع، والخاتمة والتوصيات.' },
+      { id: 85, type: 'mcq', chapter: 'powerpoint', question: 'بحسب الكتاب، كم تبلغ نسبة تذكر المعلومة عندما نسمع ونرى معاً؟', options: ['20%', '30%', '50%', '80%'], answer: 2, explanation: 'ذكر الكتاب أننا نتذكر 20% مما نسمع، و30% مما نرى، و50% مما نسمع ونرى.' },
+      { id: 86, type: 'mcq', chapter: 'powerpoint', question: 'ما حجم الخط المناسب للعناوين الذي أشار إليه الكتاب عند الحديث عن اختبار الرؤية (Floor Test)؟', options: ['10', '44 Bold', '12', '8'], answer: 1, explanation: 'ذكر الكتاب أن الخط المناسب للعنوان هو 44 Bold وللموضوعات 28–32 Bold.' },
+      { id: 87, type: 'mcq', chapter: 'powerpoint', question: 'أي جزء في واجهة باوربوينت يُستخدم لكتابة الملاحظات الخاصة بالشارحة الحالية؟', options: ['Note Pane (جزء الملاحظات)', 'Slide Sorter', 'شريط التمرير', 'Title Bar'], answer: 0, explanation: 'عرّف الكتاب Note Pane بأنه المنطقة التي تعرض وتضيف الملاحظات الخاصة بالشارحة الحالية.' },
+      { id: 88, type: 'mcq', chapter: 'powerpoint', question: 'أي طريقة عرض في باوربوينت تعرض جميع الشرائح بشكل مصغر لتسهيل النقل والنسخ والترتيب؟', options: ['Slide Sorter View (عارض فارز الشرائح)', 'Note Pane', 'Zoom', 'Print Preview'], answer: 0, explanation: 'يتيح Slide Sorter View عرض الشرائح مصغرة لسهولة النقل والنسخ والترتيب.' },
+      { id: 89, type: 'mcq', chapter: 'powerpoint', question: 'أي طريقة عرض في باوربوينت تعرض الشرائح بحجم الشاشة الكاملة دون مكونات البرنامج؟', options: ['Slide Show (عرض الشرائح)', 'Outline View', 'Slide View', 'Normal View'], answer: 0, explanation: 'في Slide Show تُعرض الشرائح بحجم الشاشة دون وجود أي من مكونات البرنامج.' },
+      { id: 90, type: 'mcq', chapter: 'powerpoint', question: 'ما الهدف الأساسي من «الشريحة الرئيسية» (Slide Master) في باوربوينت؟', options: ['حذف العرض التقديمي', 'إجراء تغيير عام كإدراج شعار أو تذييل أو ترقيم وتطبيقه على كل الشرائح', 'تشغيل ملفات الصوت الخارجية فقط', 'تصدير ملف إكسل'], answer: 1, explanation: 'هدف الشريحة الرئيسية هو إتاحة إجراء تغيير عمومي وتطبيقه على جميع الشرائح في العرض.' },
+      { id: 91, type: 'mcq', chapter: 'powerpoint', question: 'في باوربوينت، عند الكتابة على الشريحة عبر مربع النص، يمكن تكبير أو تصغير مربع النص في:', options: ['الاتجاه الأفقي والاتجاه الرأسي (وفق ما أشار إليه نص الكتاب)', 'لوحة المفاتيح فقط', 'شريط الحالة فقط', 'قائمة الطباعة فقط'], answer: 0, explanation: 'ورد في الكتاب في بند كتابة النص وتنسيقه الإشارة إلى تكبير أو تصغير مربع النص في الاتجاه الأفقي والرأسي.' },
+      { id: 92, type: 'mcq', chapter: 'powerpoint', question: 'لإضافة تأثيرات نصية رسومية جاهزة في باوربوينت نستخدم أداة:', options: ['WordArt', 'AutoSum', 'Sheet1', 'IMAP'], answer: 0, explanation: 'يوفّر باوربوينت WordArt لإنشاء تأثيرات نص رسومية وتصاميم كتابية جاهزة.' },
+      { id: 93, type: 'mcq', chapter: 'powerpoint', question: 'لإضافة حركة مخصصة لكائن داخل شريحة في باوربوينت نختار من قائمة الزر الأيمن أو من «عرض الشرائح»:', options: ['حركة مخصصة (Custom Animation)', 'إخفاء (Hide)', 'إعادة تسمية (Rename)', 'تجميد الألواح'], answer: 0, explanation: 'ذكر الكتاب اختيار الكائن ثم النقر بالزر الأيمن واختيار «حركة مخصصة» أو من «عرض الشرائح».' },
+      { id: 94, type: 'mcq', chapter: 'powerpoint', question: 'لتعريف كيفية إجراء التغييرات بين الشرائح أثناء تقديم العرض نستخدم:', options: ['المراحل الانتقالية للشرائح (Slide Transition)', 'مربع الاسم (Name Box)', 'شريط الصيغة', 'دفتر العناوين'], answer: 0, explanation: 'تُسمى التغييرات التي تجري بين الشرائح خلال تقديم العرض «المراحل الانتقالية للشرائح».' },
+      { id: 95, type: 'mcq', chapter: 'powerpoint', question: 'لربط إجابة داخل مربع نص بشريحة معينة في باوربوينت عند النقر عليها نستخدم:', options: ['إعدادات الإجراء (Action Settings) ثم ارتباط تشعبي بـ: شريحة', 'تغيير عرض العمود', 'إخفاء ورقة العمل', 'فرز البيانات'], answer: 0, explanation: 'شرح الكتاب النقر بزر الماوس الأيمن على طرف مربع النص واختيار «إعدادات الإجراء» ثم «ارتباط تشعبي بـ: شريحة».' },
+      { id: 96, type: 'mcq', chapter: 'powerpoint', question: 'لطباعة أكثر من شريحة في الورقة الواحدة في باوربوينت نذهب إلى مادة الطباعة ونختار:', options: ['نشرات (Handouts)', 'صيغة', 'تسمية', 'تصنيف'], answer: 0, explanation: 'نصّ الكتاب على الذهاب إلى «مادة الطباعة» واختيار «نشرات» ثم تحديد عدد الشرائح في الصفحة الواحدة.' },
+      { id: 97, type: 'mcq', chapter: 'outlook', question: 'ما اختصار لوحة المفاتيح لإنشاء رسالة بريد إلكتروني جديدة في برنامج Microsoft Outlook؟', options: ['Ctrl+Shift+M', 'Ctrl+Shift+A', 'Ctrl+Shift+Q', 'Ctrl+Shift+C'], answer: 0, explanation: 'ذكر الكتاب الاختصار Ctrl+Shift+M لإنشاء رسالة بريد إلكتروني جديدة في أوتلوك.' },
+      { id: 98, type: 'mcq', chapter: 'outlook', question: 'في برنامج Microsoft Outlook، ما اختصار إنشاء «موعد» (Appointment) جديد؟', options: ['Ctrl+Shift+A', 'Ctrl+Shift+K', 'Ctrl+Shift+M', 'Ctrl+Shift+C'], answer: 0, explanation: 'اختصار إنشاء موعد جديد في التقويم في أوتلوك هو Ctrl+Shift+A.' },
+      { id: 99, type: 'mcq', chapter: 'outlook', question: 'في برنامج Microsoft Outlook، ما اختصار إنشاء طلب «اجتماع» (Meeting) جديد؟', options: ['Ctrl+Shift+Q', 'Ctrl+Shift+A', 'Ctrl+Shift+C', 'Ctrl+Shift+K'], answer: 0, explanation: 'ذكر الكتاب الضغط على Ctrl+Shift+Q لإنشاء طلب اجتماع جديد.' },
+      { id: 100, type: 'mcq', chapter: 'outlook', question: 'في برنامج Microsoft Outlook، ما اختصار إنشاء «جهة اتصال» (Contact) جديدة واختصار إنشاء «مهمة» (Task) جديدة؟', options: ['Ctrl+Shift+C لجهة اتصال، وCtrl+Shift+K لمهمة', 'Ctrl+Shift+K لجهة اتصال، وCtrl+Shift+C لمهمة', 'Ctrl+Z لكليهما', 'Ctrl+P لكليهما'], answer: 0, explanation: 'أشار الكتاب إلى Ctrl+Shift+C لإنشاء جهة اتصال وCtrl+Shift+K لإنشاء مهمة جديدة.' }
+    ];
+
+    // قسم أهم الأجزاء: نقاط التركيز، الاختصارات، والرسومات والأشكال المتوقعة (تفتح التفاصيل عند الضغط)
+    const HIGHLIGHTS_DATA = [
+      {
+        id: 'focus-comparisons',
+        category: 'focus',
+        chapter: 'excel',
+        badge: 'نقاط التركيز • الفروق الدقيقة',
+        title: 'الفرق بين الدفتر (Workbook) وورقة العمل والخلية والصيغة والدالة',
+        summary: 'من أكثر أسئلة الامتحانات تكراراً للتمييز بين حاوية الملف والورقة والشريط والعملية الحسابية.',
+        details: [
+          'الدفتر (Workbook) هو ملف العمل الذي يتكون افتراضياً من ثلاث أوراق عمل (Sheet1, Sheet2, Sheet3)، بينما تتكون ورقة العمل (Worksheet) من أعمدة وصفوف تتقاطع لتكوين الخلايا (Cells).',
+          'عنوان الخلية يظهر في مربع الاسم/شريط الصيغة، وتُدخل الصيغ والدوال التي تبدأ بـ (=) عبر شريط الصيغة (Formula Bar).',
+          'الصيغة (Formula) يستخدم فيها المستخدم المعاملات الرياضية (+, -, *, /, ^) أو مراجع الخلايا، أما الدالة (Function) فهي صيغة جاهزة مخزنة في إكسل مثل SUM وAVERAGE وتُكتب متبوعة بقوسين () مثل =AVERAGE(B2:E2).'
+        ],
+        examples: [
+          'مثال صيغة: =A5+B5 لجمع قيمتي الخليتين A5 وB5 في الخلية C5.',
+          'مثال تعبير منطقي: =A1>B1 ويكون ناتجه TRUE أو FALSE فقط.'
+        ],
+        examTip: 'تذكر دائماً: إذا لم تبدأ الكتابة بعلامة (=) في إكسل، أو إذا أُدخلت صيغة خاطئة، يظهر سلوك مختلف (إما نص عادي أو رسالة Error (In Formula)).'
+      },
+      {
+        id: 'focus-data-types',
+        category: 'focus',
+        chapter: 'excel',
+        badge: 'نقاط التركيز • أنواع البيانات',
+        title: 'النصوص والأرقام والتاريخ والوقت في Excel ومحاذاتها الافتراضية',
+        summary: 'كيف يفرق إكسل بين الرقم الذي يدخل في الحساب وبين القيمة التي يعاملها كنص رغم احتوائها على أرقام.',
+        details: [
+          'النصوص (Text): تشمل الحروف والرموز والمسافات، وأي رقم تتخلله مسافات أو علامات خاصة مثل ("124 2323") أو ("72-13-") أو ("س4 ص89 ب") يُعد نصاً.',
+          'الأرقام (Numbers): أعداد خالية من الفواصل أو النصوص، ومحاذاتها الافتراضية يمين الخلية.',
+          'التاريخ والوقت (Date and Times): يُخزنان كأرقام ومحاذاة افتراضية يمين الخلية، مثل إدخال الوقت بنظام 12 ساعة مع AM/PM أو نظام 24 ساعة (مثل 15:00 للساعة 3:00 مساءً).'
+        ],
+        examples: [
+          'نص يحتوي أرقاماً: "124 2323" أو "72-13-".',
+          'وقت بنظام 24 ساعة: "15:00" يمثل الساعة الثالثة مساءً.'
+        ],
+        examTip: 'احذر من خدعة "الأرقام التي تتخللها مسافات": في إكسل تُصنف كنصوص (Text) وليست أرقاماً.'
+      },
+      {
+        id: 'focus-ppt-rules',
+        category: 'focus',
+        chapter: 'powerpoint',
+        badge: 'نقاط التركيز • قواعد العرض',
+        title: 'نسب التذكر وقواعد العرض الجيد والشريحة الرئيسية في PowerPoint',
+        summary: 'الأرقام والقواعد النظرية والتطبيقية التي يعتمد عليها واضعو الأسئلة في الفصل الثالث.',
+        details: [
+          'نسب التذكر في الكتاب: نتذكر 20% مما نسمع، و30% مما نرى، و50% مما نسمع ونرى معاً.',
+          'قواعد الشريحة الجيدة: ألا تزيد النقاط عن 6 نقاط وألا تزيد الكلمات في النقطة عن 6 كلمات؛ وتوحيد الشكل والمظهر والخط والألوان؛ واستخدام خط واضح (44 Bold للعناوين و28–32 Bold للموضوعات مع اختبار الرؤية Floor Test).',
+          'الشريحة الرئيسية (Slide Master): تُستخدم لتطبيق تعديل موحد (شعار، تذييل، رقم صفحة، تاريخ) على كل الشرائح دفعة واحدة؛ بينما يعرض Slide Sorter الشرائح مصغرة للترتيب والنسخ والنقل.'
+        ],
+        examples: [
+          'محاور خطة العرض الثلاثة: المقدمة، الموضوع (لب العرض)، والخاتمة والتوصيات.',
+          'الارتباط التشعبي (Hyperlink): عبر إعدادات الإجراء للانتقال لشريحة «إجابتك صحيحة» أو «الإجابة خاطئة».'
+        ],
+        examTip: 'لا تخلط بين Slide Transition (الانتقال بين شريحة وأخرى) وCustom Animation (حركة كائن داخل الشريحة).'
+      },
+      {
+        id: 'focus-outlook-diff',
+        category: 'focus',
+        chapter: 'outlook',
+        badge: 'نقاط التركيز • المقارنات',
+        title: 'الفرق بين الموعد (Appointment) والاجتماع (Meeting) ومزايا Outlook',
+        summary: 'المقارنة الأبرز في الفصل الرابع بين عناصر التقويم ومزايا العمل عبر Outlook.',
+        details: [
+          'الموعد (Appointment): نشاط مجدول في التقويم لا يشمل دعوة أشخاص آخرين أو حجز موارد (اختصاره Ctrl+Shift+A).',
+          'الاجتماع (Meeting): موعد يشمل دعوة أشخاص وقد يتضمن موارد مثل قاعات الاجتماعات، وتصل ردود المدعوين في علبة الوارد (اختصاره Ctrl+Shift+Q).',
+          'مزايا Outlook: إمكانية حفظ الرسائل والاطلاع عليها والرد عليها دون اتصال إنترنت ثم إرسالها تلقائياً عند الاتصال، وإضافة الحسابات تلقائياً أو يدوياً (IMAP / POP / MAPI).'
+        ],
+        examples: [
+          'رسالة جديدة: Ctrl+Shift+M، جهة اتصال جديدة: Ctrl+Shift+C، مهمة جديدة: Ctrl+Shift+K.',
+          'استخدام الإشارة (@) لذكر جهة اتصال وإضافتها إلى سطر To أثناء كتابة الرسالة.'
+        ],
+        examTip: 'الموعد = فردي في التقويم دون دعوة آخرين؛ الاجتماع = يضم أشخاصاً وقد يضم موارد.'
+      },
+      {
+        id: 'shortcuts-word-excel',
+        category: 'shortcuts',
+        chapter: 'word',
+        badge: 'الاختصارات • Word & Excel',
+        title: 'أهم اختصارات لوحة المفاتيح ومفاتيح التنقل والتحديد',
+        summary: 'الاختصارات التي تتكرر باستمرار في أسئلة الصح والخطأ والاختيار من متعدد.',
+        details: [
+          'ملفات وتحرير: Ctrl+N (جديد)، Ctrl+S (حفظ)، Ctrl+A (تحديد الكل)، Ctrl+Z (تراجع)، Ctrl+Y أو F4 (تكرار)، Ctrl+C (نسخ)، Ctrl+X (قص)، Ctrl+V (لصق).',
+          'بحث واستبدال وفاصل صفحات: Ctrl+F (بحث)، Ctrl+H (استبدال)، Ctrl+Enter (فاصل صفحة جديدة في Word)، Ctrl+Shift (تغيير الاتجاه).',
+          'داخل المستند والجداول: Home (بداية السطر)، End (نهاية السطر)، نقرتان (كلمة)، 3 نقرات داخل الفقرة (فقرة)، Tab (العمود التالي / صف جديد في نهاية الجدول)، Shift+Tab (العمود السابق).'
+        ],
+        examples: [
+          'تغيير اسم شخصية في رواية من 825 صفحة يتم بكفاءة عبر الاستبدال Ctrl+H.',
+          'التراجع عن خطوة في Word بـ Ctrl+Z وإعادتها بـ Ctrl+Y أو F4.'
+        ],
+        examTip: 'فرّق بين Ctrl+F للبحث (Find) وCtrl+H للاستبدال (Replace) وCtrl+Z للتراجع (Undo).'
+      },
+      {
+        id: 'shortcuts-outlook-all',
+        category: 'shortcuts',
+        chapter: 'outlook',
+        badge: 'الاختصارات • Microsoft Outlook',
+        title: 'مجموعة اختصارات Ctrl+Shift في برنامج Outlook',
+        summary: 'دليل سريع لحفظ اختصارات إنشاء العناصر الأساسية في Outlook دون خطأ.',
+        details: [
+          'Ctrl+Shift+M : إنشاء رسالة بريد إلكتروني جديدة (New E-mail).',
+          'Ctrl+Shift+A : إنشاء موعد جديد (Appointment) في التقويم.',
+          'Ctrl+Shift+Q : إنشاء طلب اجتماع جديد (Meeting).',
+          'Ctrl+Shift+C : إنشاء جهة اتصال جديدة (Contact).',
+          'Ctrl+Shift+K : إنشاء مهمة جديدة (Task).'
+        ],
+        examples: [
+          'إذا طُلب في الامتحان اختصار إنشاء اجتماع في Outlook فالإجابة هي Ctrl+Shift+Q.',
+          'إذا طُلب اختصار إنشاء مهمة في Outlook فالإجابة هي Ctrl+Shift+K.'
+        ],
+        examTip: 'كلها تبدأ بـ Ctrl+Shift متبوعة بحرف يدل على العنصر (M, A, Q, C, K).'
+      },
+      {
+        id: 'fig-word-dialogs',
+        category: 'figures',
+        chapter: 'word',
+        badge: 'الرسومات والأشكال • Word',
+        title: 'أشكال Word المتوقعة: Page Setup، Find & Replace، Insert Table، والطباعة',
+        summary: 'كيف تقرأ نوافذ الحوار والأشكال الواردة في الفصل الأول وتستنتج الإجابة الصحيحة.',
+        details: [
+          'إعداد الصفحة (Page Setup / Page Layout): التمييز بين الاتجاه العمودي (Portrait) والأفقي (Landscape)، والهوامش (Margins)، وحجم الورق (Size)، وإدخال الرأس والتذييل وأرقام الصفحات مع خيار إخفاء الرقم عن الصفحة الأولى.',
+          'البحث والاستبدال (Find and Replace): إدخال الكلمة المطلوبة في Find what والبديلة في Replace with، والتمييز بين Find Next وReplace وReplace All.',
+          'الجداول والصور: تحديد عدد الأعمدة والصفوف في Insert Table، وتقسيم الخلايا (Split Cells)، وضبط التفاف النص (Wrap Text) للصورة (سطري مع النص، مربع، مشدود، خلف النص، أمام النص)، ورسم دائرة/مربع منتظم بالضغط على Shift.',
+          'الطباعة (Print): تحديد عدد النسخ ونطاق الصفحات؛ في مثال الكتاب لطباعة الصفحات 2 و4 و5 و6 و8 يُكتب 2,4-6,8.'
+        ],
+        examples: [
+          'نطاق الطباعة: 2,4-6,8 يعني طباعة الصفحة 2، ثم المدى من 4 إلى 6 (4، 5، 6)، ثم الصفحة 8.',
+          'معاينة قبل الطباعة في Word تدعم نطاق التكبير/التصغير من 10% إلى 500%.'
+        ],
+        examTip: 'في أي شكل لنافذة الطباعة أو الاستبدال أو الجداول، ركّز على الحقل المحدد أو الزر النشط المشار إليه.'
+      },
+      {
+        id: 'fig-excel-formulas-charts',
+        category: 'figures',
+        chapter: 'excel',
+        badge: 'الرسومات والأشكال • Excel',
+        title: 'أشكال Excel المتوقعة: التسلسل، أولوية العمليات، الدوال، ومعالج الرسوم البيانية',
+        summary: 'الأمثلة العملية والرسوم البيانية التي ترد في الفصل الثاني وتُبنى عليها أسئلة النتائج والخطوات.',
+        details: [
+          'التسلسل (AutoFill): عند كتابة 50 في A1 و48 في A2 والسحب من الركن السفلي للخلية، يتعرف البرنامج على النمط التنازلي بفارق (-2) ويكمل السلسلة حتى -20.',
+          'أولوية العمليات الحسابية: فك الأقواس أولاً، ثم الضرب أو القسمة أيهما أولاً من اليسار إلى اليمين، ثم الجمع أو الطرح أيهما أولاً من اليسار إلى اليمين.',
+          'الدوال والجمع التلقائي: زر الجمع التلقائي (Σ) ونافذة إدراج الدالة (fx)؛ في مثال درجات الطلاب (90, 80, 50, 80) يكون المتوسط الحسابي AVERAGE = 75.',
+          'معالج الرسوم البيانية (Chart Wizard): الخطوة 1 نوع الرسم (Chart Type)، الخطوة 2 نطاق البيانات (Data Range)، الخطوة 3 خيارات الرسم (Chart Options) لإدخال العنوان ومحوري X وY، والخطوة 4 مكان الرسم (As new sheet أو As object in).'
+        ],
+        examples: [
+          'أولوية الأقواس: في 3 × (5 + 2) يُجمع 5+2 أولاً = 7 ثم يُضرب في 3 = 21.',
+          'مكان الرسم البياني: As new sheet ينشئ ورقة مستقلة، وAs object in يضعه ككائن داخل ورقة العمل.'
+        ],
+        examTip: 'في أسئلة معالج الرسوم البيانية في Excel، ركّز على رقم الخطوة (Step 1 of 4 إلى Step 4 of 4) واسم التبويب.'
+      },
+      {
+        id: 'fig-ppt-outlook-screens',
+        category: 'figures',
+        chapter: 'powerpoint',
+        badge: 'الرسومات والأشكال • PowerPoint & Outlook',
+        title: 'أشكال PowerPoint وOutlook المتوقعة: تخطيط الشرائح، الإجراء، والحسابات',
+        summary: 'الشاشات والخطوات البصرية في الفصلين الثالث والرابع المتوقعة في الامتحان.',
+        details: [
+          'في PowerPoint: إدراج شريحة جديدة، وتغيير تخطيط الشريحة (Slide Layout)، وتنسيق الخلفية (Background) وقوالب التصميم (Design)، واستخدام WordArt، وربط الإجابات بشرائح عبر إعدادات الإجراء (Action Settings > Hyperlink to > Slide).',
+          'في طباعة PowerPoint: اختيار مادة الطباعة «نشرات» (Handouts) لطباعة أكثر من شريحة في الصفحة الواحدة مع تحديد عدد الشرائح في الورقة والألوان أو أبيض وأسود.',
+          'في Outlook: شاشة إضافة حساب بريد إلكتروني (تلقائي أو متقدم/يدوي باختيار IMAP أو POP أو MAPI)، وشاشة إنشاء رسالة والمرفقات والتوقيع والتقويم والاجتماعات.'
+        ],
+        examples: [
+          'ربط زر الإجابة الصحيحة في اختبار باوربوينت بشريحة «إجابتك صحيحة» عبر Action Settings.',
+          'إضافة حساب بريد إلكتروني في Outlook عبر File > Add Account.'
+        ],
+        examTip: 'عند رؤية شاشة بها "Hyperlink to: Slide" في باوربوينت، فالموضوع هو الارتباط التشعبي للانتقال إلى شريحة محددة.'
+      }
+    ];
+
+    // حالة التطبيق التفاعلية
+    const state = {
+      activeSection: 'summaries', // 'summaries' | 'questions' | 'highlights'
+      questionTypeFilter: 'all', // 'all' | 'tf' | 'mcq'
+      highlightCategory: 'all', // 'all' | 'focus' | 'shortcuts' | 'figures'
+      userAnswers: {}, // { [questionId]: value }
+      revealedExplanations: {} // { [questionId]: true }
+    };
+
+    // تهيئة الجزيئات الذهبية الخفيفة
+    function initGoldenDust() {
+      const container = document.getElementById('dustContainer');
+      if (!container) return;
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'gold-dust';
+        const size = (Math.random() * 4 + 2).toFixed(1);
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        dot.style.animationDuration = `${(Math.random() * 14 + 12).toFixed(1)}s`;
+        dot.style.animationDelay = `${(Math.random() * -18).toFixed(1)}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // إظهار رسالة إشعار أنيقة بدل alert()
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    // نسخ نص إلى الحافظة مع توافقية المتصفحات
+    function copyToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (e) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('تعذر النسخ تلقائياً، يمكنك النسخ يدوياً');
+      }
+    }
+
+    // التنقل بين الأقسام الثلاثة الرئيسية
+    function setActiveSection(sectionKey) {
+      state.activeSection = sectionKey;
+
+      const sections = ['summaries', 'questions', 'highlights'];
+      sections.forEach((key) => {
+        const secEl = document.getElementById(`section-${key}`);
+        const tabBtn = document.getElementById(`tabBtn-${key}`);
+        const navPill = document.querySelector(`.nav-pill[data-nav="${key}"]`);
+
+        if (secEl) {
+          if (key === sectionKey) {
+            secEl.classList.remove('hidden');
+          } else {
+            secEl.classList.add('hidden');
+          }
+        }
+
+        if (tabBtn) {
+          if (key === sectionKey) {
+            tabBtn.className = 'main-tab-btn flex items-center justify-between p-4 rounded-2xl border text-right transition cursor-pointer btn-royal border-royalGold-300';
+          } else {
+            tabBtn.className = 'main-tab-btn flex items-center justify-between p-4 rounded-2xl border text-right transition cursor-pointer bg-obsidian-900/90 border-royalGold-500/25 text-stone-200 hover:border-royalGold-400/60 hover:bg-obsidian-800';
+          }
+        }
+
+        if (navPill) {
+          if (key === sectionKey) {
+            navPill.className = 'nav-pill px-4 py-2 rounded-xl text-sm font-extrabold transition cursor-pointer btn-royal';
+          } else {
+            navPill.className = 'nav-pill px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer text-stone-300 hover:text-royalGold-300';
+          }
+        }
+      });
+
+      if (sectionKey === 'summaries') renderSummaries();
+      if (sectionKey === 'questions') renderQuestions();
+      if (sectionKey === 'highlights') renderHighlights();
+    }
+
+    // عرض بطاقات الملخصات
+    function renderSummaries() {
+      const grid = document.getElementById('summariesGrid');
+      if (!grid) return;
+
+      const chapterVal = document.getElementById('summaryChapterFilter')?.value || 'all';
+      const searchVal = (document.getElementById('summarySearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = SUMMARIES_DATA.filter((item) => {
+        const matchesChapter = chapterVal === 'all' || item.id === chapterVal;
+        const textBlob = `${item.chapterNumber} ${item.title} ${item.subtitle} ${item.points.join(' ')} ${item.quickTip}`.toLowerCase();
+        const matchesSearch = !searchVal || textBlob.includes(searchVal);
+        return matchesChapter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full gold-card rounded-2xl p-8 text-center space-y-2">
+            <p class="text-lg font-bold text-royalGold-300">لا توجد نتائج مطابقة لبحثك في الملخصات</p>
+            <p class="text-sm text-stone-400">جرّب البحث بكلمة أخرى أو اختر «جميع الفصول».</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => `
+        <article class="gold-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-royalGold-500/15 text-royalGold-300 border border-royalGold-500/30">
+                ${item.chapterNumber}
+              </span>
+              <button
+                onclick="openChapterQuestions('${item.id}')"
+                class="text-xs font-bold text-royalGold-300 hover:text-royalGold-200 underline underline-offset-4 cursor-pointer"
+              >
+                أسئلة الفصل ←
+              </button>
+            </div>
+
+            <div>
+              <h3 class="text-xl sm:text-2xl font-black text-stone-100">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-royalGold-300/85 font-semibold mt-1">${item.subtitle}</p>
+            </div>
+
+            <ul class="space-y-2.5 pt-2">
+              ${item.points.map((pt) => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  <span class="w-2 h-2 rounded-full bg-royalGold-400 mt-2 shrink-0"></span>
+                  <span>${pt}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-royalGold-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-obsidian-950/60 -mx-2 px-4 py-3 rounded-2xl">
+            <p class="text-xs text-royalGold-200/90 leading-relaxed">
+              <strong class="text-royalGold-400">خلاصة مذاكرة:</strong> ${item.quickTip}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // الانتقال المباشر لبنك الأسئلة مفلتر على فصل معين
+    function openChapterQuestions(chapterId) {
+      setActiveSection('questions');
+      const select = document.getElementById('questionChapterFilter');
+      if (select) {
+        select.value = chapterId;
+        renderQuestions();
+      }
+      window.scrollTo({ top: 140, behavior: 'smooth' });
+    }
+
+    // ضبط فلتر نوع الأسئلة
+    function setQuestionTypeFilter(qType) {
+      state.questionTypeFilter = qType;
+      document.querySelectorAll('.qtype-btn').forEach((btn) => {
+        if (btn.getAttribute('data-qtype') === qType) {
+          btn.className = 'qtype-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer btn-royal';
+        } else {
+          btn.className = 'qtype-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-obsidian-950 border border-royalGold-500/25 text-stone-300 hover:border-royalGold-400/60';
+        }
+      });
+      renderQuestions();
+    }
+
+    // تحديث عداد الدرجات
+    function updateScoreBoard() {
+      const answeredIds = Object.keys(state.userAnswers);
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+
+      answeredIds.forEach((idStr) => {
+        const q = QUESTIONS_DATA.find((item) => item.id === Number(idStr));
+        if (q && state.userAnswers[q.id] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const correctEl = document.getElementById('scoreCorrect');
+      const answeredEl = document.getElementById('scoreAnswered');
+      if (correctEl) correctEl.textContent = String(correctCount);
+      if (answeredEl) answeredEl.textContent = String(answeredCount);
+    }
+
+    // تسجيل إجابة المستخدم على سؤال
+    function selectAnswer(questionId, chosenValue) {
+      state.userAnswers[questionId] = chosenValue;
+      state.revealedExplanations[questionId] = true;
+      updateScoreBoard();
+      renderQuestions();
+    }
+
+    // إظهار جميع التعليلات
+    function revealAllExplanations() {
+      QUESTIONS_DATA.forEach((q) => {
+        state.revealedExplanations[q.id] = true;
+      });
+      renderQuestions();
+      showToast('تم إظهار الحل والتعليل لجميع الأسئلة');
+    }
+
+    // إعادة تعيين جميع الإجابات
+    function resetQuizState() {
+      state.userAnswers = {};
+      state.revealedExplanations = {};
+      updateScoreBoard();
+      renderQuestions();
+      showToast('تمت إعادة تعيين بنك الأسئلة');
+    }
+
+    function getChapterArabicName(chapterKey) {
+      const map = {
+        word: 'الفصل الأول • Word',
+        excel: 'الفصل الثاني • Excel',
+        powerpoint: 'الفصل الثالث • PowerPoint',
+        outlook: 'الفصل الرابع • Outlook'
+      };
+      return map[chapterKey] || chapterKey;
+    }
+
+    // عرض الأسئلة المفلترة
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const countLabel = document.getElementById('questionCountLabel');
+      if (!container) return;
+
+      const chapterFilter = document.getElementById('questionChapterFilter')?.value || 'all';
+      const searchVal = (document.getElementById('questionSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = QUESTIONS_DATA.filter((q) => {
+        const matchesType = state.questionTypeFilter === 'all' || q.type === state.questionTypeFilter;
+        const matchesChapter = chapterFilter === 'all' || q.chapter === chapterFilter;
+        const optionsText = q.options ? q.options.join(' ') : '';
+        const blob = `${q.id} ${q.question} ${optionsText} ${q.explanation} ${getChapterArabicName(q.chapter)}`.toLowerCase();
+        const matchesSearch = !searchVal || blob.includes(searchVal);
+        return matchesType && matchesChapter && matchesSearch;
+      });
+
+      if (countLabel) {
+        countLabel.textContent = `عدد الأسئلة المعروضة: ${filtered.length} سؤال`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="gold-card rounded-2xl p-8 text-center space-y-2">
+            <p class="text-lg font-bold text-royalGold-300">لا توجد أسئلة مطابقة للتصفية الحالية</p>
+            <p class="text-sm text-stone-400">غيّر نوع السؤال أو الفصل أو كلمة البحث.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const userChoice = state.userAnswers[q.id];
+        const hasAnswered = userChoice !== undefined;
+        const showExpl = hasAnswered || Boolean(state.revealedExplanations[q.id]);
+        const isUserCorrect = hasAnswered && userChoice === q.answer;
+
+        let choicesHtml = '';
+        if (q.type === 'tf') {
+          const tfOptions = [
+            { label: 'صح', val: true },
+            { label: 'خطأ', val: false }
+          ];
+          choicesHtml = `
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              ${tfOptions.map((opt) => {
+                let btnStyle = 'bg-obsidian-950/90 border-royalGold-500/25 text-stone-200 hover:border-royalGold-400/60';
+                if (hasAnswered) {
+                  if (opt.val === q.answer) {
+                    btnStyle = 'bg-emerald-950/80 border-emerald-400 text-emerald-200 font-black';
+                  } else if (userChoice === opt.val && opt.val !== q.answer) {
+                    btnStyle = 'bg-rose-950/80 border-rose-400 text-rose-200 font-black';
+                  }
+                }
+                return `
+                  <button
+                    onclick="selectAnswer(${q.id}, ${opt.val})"
+                    class="py-3 px-4 rounded-xl border text-sm font-extrabold transition cursor-pointer flex items-center justify-center gap-2 ${btnStyle}"
+                  >
+                    <span>${opt.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          const letters = ['أ', 'ب', 'ج', 'د'];
+          choicesHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              ${q.options.map((optText, idx) => {
+                let btnStyle = 'bg-obsidian-950/90 border-royalGold-500/25 text-stone-200 hover:border-royalGold-400/60';
+                if (hasAnswered) {
+                  if (idx === q.answer) {
+                    btnStyle = 'bg-emerald-950/80 border-emerald-400 text-emerald-200 font-extrabold';
+                  } else if (userChoice === idx && idx !== q.answer) {
+                    btnStyle = 'bg-rose-950/80 border-rose-400 text-rose-200 font-extrabold';
+                  }
+                }
+                return `
+                  <button
+                    onclick="selectAnswer(${q.id}, ${idx})"
+                    class="py-3 px-4 rounded-xl border text-xs sm:text-sm text-right transition cursor-pointer flex items-center gap-3 ${btnStyle}"
+                  >
+                    <span class="w-6 h-6 rounded-lg bg-obsidian-800 border border-royalGold-500/30 text-royalGold-300 flex items-center justify-center text-xs font-black shrink-0">
+                      ${letters[idx] || idx + 1}
+                    </span>
+                    <span class="leading-snug">${optText}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const answerDisplayText = q.type === 'tf'
+          ? (q.answer ? 'صح' : 'خطأ')
+          : `${['أ', 'ب', 'ج', 'د'][q.answer]} — ${q.options[q.answer]}`;
+
+        return `
+          <div class="gold-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-royalGold-500/15 text-royalGold-300 border border-royalGold-500/30 text-xs font-black">
+                  سؤال #${q.id}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian-950 text-stone-300 border border-stone-700/60 text-xs font-bold">
+                  ${q.type === 'tf' ? 'صح وخطأ' : 'اختيار من متعدد'}
+                </span>
+                <span class="text-xs text-royalGold-400/90 font-bold">
+                  ${getChapterArabicName(q.chapter)}
+                </span>
+              </div>
+
+              ${hasAnswered
+                ? `<span class="text-xs font-black px-3 py-1 rounded-full ${isUserCorrect ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40'}">
+                    ${isUserCorrect ? '✓ إجابة صحيحة' : '✕ إجابة غير صحيحة'}
+                  </span>`
+                : ''
+              }
+            </div>
+
+            <h3 class="text-base sm:text-lg font-extrabold text-stone-100 mt-3 leading-relaxed">
+              ${q.question}
+            </h3>
+
+            ${choicesHtml}
+
+            ${showExpl ? `
+              <div class="mt-4 p-4 rounded-2xl bg-obsidian-950/90 border border-royalGold-500/25 space-y-1.5">
+                <div class="text-xs sm:text-sm font-black text-royalGold-300">
+                  الحل الصحيح: <span class="text-emerald-300">${answerDisplayText}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  <strong class="text-royalGold-400">التعليل:</strong> ${q.explanation}
+                </p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ضبط فلتر قسم أهم الأجزاء
+    function setHighlightCategory(cat) {
+      state.highlightCategory = cat;
+      document.querySelectorAll('.hcat-btn').forEach((btn) => {
+        if (btn.getAttribute('data-hcat') === cat) {
+          btn.className = 'hcat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer btn-royal';
+        } else {
+          btn.className = 'hcat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-obsidian-800 border border-royalGold-500/25 text-stone-300 hover:border-royalGold-400/60';
+        }
+      });
+      renderHighlights();
+    }
+
+    // عرض بطاقات قسم أهم الأجزاء (عند الضغط عليها تفتح نافذة التفاصيل الكاملة)
+    function renderHighlights() {
+      const grid = document.getElementById('highlightsGrid');
+      if (!grid) return;
+
+      const items = HIGHLIGHTS_DATA.filter((item) => state.highlightCategory === 'all' || item.category === state.highlightCategory);
+
+      grid.innerHTML = items.map((item) => `
+        <button
+          onclick="openHighlightModal('${item.id}')"
+          class="gold-card rounded-3xl p-6 text-right flex flex-col justify-between space-y-4 cursor-pointer group focus:outline-none focus:border-royalGold-300"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-royalGold-500/15 text-royalGold-300 border border-royalGold-500/30">
+                ${item.badge}
+              </span>
+              <span class="text-xs font-bold text-stone-400">${getChapterArabicName(item.chapter)}</span>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-black text-stone-100 group-hover:text-royalGold-200 transition leading-snug">
+              ${item.title}
+            </h3>
+
+            <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
+              ${item.summary}
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-royalGold-500/15 flex items-center justify-between text-xs font-extrabold text-royalGold-300 group-hover:text-royalGold-200">
+            <span>اضغط لعرض التفاصيل والأمثلة</span>
+            <span class="transition-transform group-hover:-translate-x-1">←</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // فتح نافذة التفاصيل لجزء محدد
+    function openHighlightModal(highlightId) {
+      const item = HIGHLIGHTS_DATA.find((h) => h.id === highlightId);
+      if (!item) return;
+
+      const modal = document.getElementById('detailModal');
+      const badgeEl = document.getElementById('modalBadge');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const jumpBtn = document.getElementById('modalJumpQuestionsBtn');
+
+      if (!modal || !badgeEl || !titleEl || !bodyEl) return;
+
+      badgeEl.textContent = `${item.badge} • ${getChapterArabicName(item.chapter)}`;
+      titleEl.textContent = item.title;
+
+      bodyEl.innerHTML = `
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-black text-royalGold-300">الشرح التفصيلي:</h4>
+          <ul class="space-y-2">
+            ${item.details.map((d) => `
+              <li class="flex items-start gap-2.5 text-stone-200">
+                <span class="w-2 h-2 rounded-full bg-royalGold-400 mt-2 shrink-0"></span>
+                <span>${d}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-obsidian-950/90 border border-royalGold-500/25 space-y-2">
+          <h4 class="text-sm font-black text-royalGold-300">أمثلة وأشكال متوقعة في الامتحان:</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-300">
+            ${item.examples.map((ex) => `
+              <li class="flex items-start gap-2">
+                <span class="text-royalGold-400 font-bold">✦</span>
+                <span>${ex}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-royalGold-500/10 border border-royalGold-400/35 text-xs sm:text-sm text-royalGold-200">
+          <strong class="text-royalGold-300">تنبيه امتحان مهم:</strong> ${item.examTip}
+        </div>
+      `;
+
+      if (jumpBtn) {
+        jumpBtn.onclick = () => {
+          closeDetailModal();
+          openChapterQuestions(item.chapter);
+        };
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // عرض صورة المنصة مكبرة عند النقر عليها
+    function openPlatformImageModal() {
+      const modal = document.getElementById('detailModal');
+      const badgeEl = document.getElementById('modalBadge');
+      const titleEl = document.getElementById('modalTitle');
+      const bodyEl = document.getElementById('modalBody');
+      const jumpBtn = document.getElementById('modalJumpQuestionsBtn');
+
+      if (!modal || !badgeEl || !titleEl || !bodyEl) return;
+
+      badgeEl.textContent = 'صورة المنصة • منصة العقرب السندال';
+      titleEl.textContent = 'منصة العقرب السندال — التطبيقات المكتبية لـ الفرقة التانيه';
+
+      bodyEl.innerHTML = `
+        <div class="flex flex-col items-center justify-center space-y-4">
+          <div class="w-full max-w-md rounded-2xl overflow-hidden border border-royalGold-400/50 bg-obsidian-950 p-2 shadow-goldLg">
+            <img
+              src="FB_IMG_16506616645260599.jpg"
+              alt="صورة منصة العقرب السندال المكبرة"
+              onerror="this.onerror=null; this.src='https://placehold.co/500x500/101016/d4af37?text=منصة+العقرب+السندال';"
+              class="w-full h-auto rounded-xl object-contain mx-auto"
+            />
+          </div>
+          <p class="text-xs sm:text-sm text-stone-400 text-center">
+            منصة العقرب السندال — مخصصة لطلاب الفرقة التانيه في مادة التطبيقات المكتبية.
+          </p>
+        </div>
+      `;
+
+      if (jumpBtn) {
+        jumpBtn.onclick = () => {
+          closeDetailModal();
+          setActiveSection('questions');
+        };
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === 'detailModal') {
+        closeDetailModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+      }
+    });
+
+    // بدء تشغيل المنصة
+    window.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+      initGoldenDust();
+      setQuestionTypeFilter('all');
+      setHighlightCategory('all');
+      setActiveSection('summaries');
+      updateScoreBoard();
+    });
+  </script>
+</body>
+</html>
